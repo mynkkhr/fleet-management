@@ -7,6 +7,8 @@ A product design and prototype for tracking the profiling status of color measur
 > [!NOTE]
 > **Prototype.** All data is synthetic. Organisation, site, person and device names are made up, and no real vendor or product names are used. Product requirements version: v0.4 (16 December 2026). Author: Mayank Khare.
 
+**Survey snapshot (three managers, December 2026):** Two of three receive proof requests monthly. Preparing proof takes 15–60 minutes for two managers and more than four hours for one. Listing all in-date instruments takes 5–30 minutes for two and 30 minutes to half a day for one.
+
 ## 🎯 The problem
 
 Print and packaging suppliers measure color on the press floor with spectrophotometers, and their brand customers expect every instrument to be profiled regularly. A profile applied to a device is valid for 30 days and then expires.

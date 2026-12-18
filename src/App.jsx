@@ -490,7 +490,6 @@ function Board({ data, user, navigate }) {
                   {row.latest?.result === 'Fail' && <span className="tw-mb-1 tw-inline-flex tw-rounded-md tw-bg-[#FBE9E6] tw-px-2 tw-py-1.5 tw-text-xs tw-font-semibold tw-text-overdue">Latest attempt failed</span>}
                   {row.licence === 'Expired' && <span className="tw-mb-1 tw-inline-flex tw-rounded-md tw-bg-[#FBE9E6] tw-px-2 tw-py-1.5 tw-text-xs tw-font-semibold tw-text-overdue">License expired {formatShortDate(row.license_expiry)}</span>}
                   {row.licence === 'Expiring' && <span className="tw-mb-1 tw-inline-flex tw-rounded-md tw-bg-[#FDF0D2] tw-px-2 tw-py-1.5 tw-text-xs tw-font-semibold tw-text-expiring">License expires {formatShortDate(row.license_expiry)}</span>}
-                  {!row.latest?.result && row.licence !== 'Expired' && row.licence !== 'Expiring' && <span className="tw-text-muted">None</span>}
                 </td>
                 <td className="tw-p-2"><button className="tw-h-11 tw-w-11 tw-rounded-lg tw-border tw-border-line tw-bg-white tw-text-2xl tw-text-[#0F4C75] hover:tw-bg-ground focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-accent" onClick={() => navigate(`detail/${row.device_serial}`)} aria-label={`Open ${row.device_serial}`}>›</button></td>
               </tr>
