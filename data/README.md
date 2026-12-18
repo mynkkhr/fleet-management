@@ -36,7 +36,7 @@ All data is synthetic. Organisation, site, user, operator, device model and seri
 
 ## Status today (25 devices)
 In date 13, Expiring 4, Overdue 3, New 1, At service 2, Inactive 2.
-The in-date rate (In date or Expiring, among active, profiled devices not at service) is 17 of 20, about 85%.
+The valid rate (In date or Expiring, among active, profiled devices not at service) is 17 of 20, about 85%.
 
 ## Cases built in, by device serial
 | Case | Device |

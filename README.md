@@ -51,7 +51,7 @@ The product reads profiling results from a shared profiling database and service
 
 | Screen | What it shows |
 |---|---|
-| **Fleet board** | Summary strip (counts per status, including new devices, failed latest attempts, and in-date rate); an *At risk* block for tiles devices whose license has expired or ends before the profile does; one table sorted by status with a 6-month timeline per instrument; search by serial number or model; a site dropdown; for group managers, a site comparison that scrolls when there are many sites; add device. |
+| **Fleet board** | Summary strip (counts per status, including new devices, failed latest attempts, and valid rate); an *At risk* block for tiles devices whose license has expired or ends before the profile does; one table sorted by status with a 6-month timeline per instrument; search by serial number or model; a site dropdown; for group managers, a site comparison that scrolls when there are many sites; add device. |
 | **Instrument detail** | A failure reason panel when the latest attempt failed; profile history (date, result, operator, standard, temperature) with pagination; ΔE correction chart with service visits marked; service records; license validity for tiles devices; mark inactive with a reason. |
 | **Color standards** | Register of every standard with type, serial, first use, usages, expiry, status and the devices that share it; filter by site, type or status. |
 | **Proof export** | Filter by site and period, preview, and export as PDF or CSV. |
@@ -65,15 +65,15 @@ Every added instrument has one status. The rules are checked in this order and t
 | Order | Status | Rule |
 |---|---|---|
 | 1 | ⚪ **Inactive** | Marked inactive by a manager. It is excluded from active-device counts. |
-| 2 | 🔵 **At service** | Sent for service and not yet received back. Not counted as Overdue, and leaves the in-date rate until received. |
-| 3 | ⚪ **New** | No profiling attempt yet and added within the first seven days. It does not lower the in-date rate during this grace period. |
+| 2 | 🔵 **At service** | Sent for service and not yet received back. Not counted as Overdue, and leaves the valid rate until received. |
+| 3 | ⚪ **New** | No profiling attempt yet and added within the first seven days. It does not lower the valid rate during this grace period. |
 | 4 | 🔴 **Overdue** | Last passing profile was 30 or more days ago, or there is no passing profile after the new-device grace period. |
 | 5 | 🟡 **Expiring** | Last passing profile was 23 to 29 days ago (expires within 7 days). |
 | 6 | 🟢 **In date** | Last passing profile was 0 to 22 days ago. |
 | Icon | ❗ Failed attempt | The latest attempt failed. The device keeps its last good profile until it expires, so the status does not change. |
 | Icon | 🔑 License | A tiles license expires before the next profile is due. Also listed in the At risk block. |
 
-The in-date rate counts In date and Expiring instruments, out of active, profiled instruments not at service. New devices are excluded from the denominator for their first seven days. The board lists Overdue first, then Expiring, In date, At service and New, and within each status sorts by days since the last passing profile.
+The valid rate counts In date and Expiring instruments, out of active, profiled instruments not at service. New devices are excluded from the denominator for their first seven days. The board lists Overdue first, then Expiring, In date, At service and New, and within each status sorts by days since the last passing profile.
 
 > [!IMPORTANT]
 > **A failed attempt changes nothing on the device.** The new profile is not applied, and the device keeps the last good correction until it expires. The profiling software does not accept an expired standard or a printed standard past its 26-usage limit.
@@ -147,7 +147,7 @@ The manager picks instruments, by site or one by one, and a period. The PDF list
 
 | Metric | Definition | Target |
 |---|---|---|
-| **In-date rate** (primary) | Active instruments that are In date or Expiring ÷ active, profiled instruments not at service, measured daily. New devices are excluded during their first seven days. | 95% or more |
+| **Valid rate** (primary) | Active instruments that are In date or Expiring ÷ active, profiled instruments not at service, measured daily. New devices are excluded during their first seven days. | 95% or more |
 | **Time to recover** | Hours from a failed attempt to the next passing profile on that instrument | Median goes down |
 | **First-attempt pass rate** | Attempts that pass first time ÷ all first attempts | Track, no target in v1 |
 | **Time to proof** | Minutes to produce a brand audit export | Under 5 minutes |
@@ -171,8 +171,8 @@ The failure reason panel is tested on a sample of failures with known causes, an
 ## 🧩 Edge cases
 
 - **Device moves between sites.** History stays with the serial.
-- **Device retired or sold.** The manager marks it inactive with a reason. It leaves the in-date rate, and the change is logged and shown in the export.
-- **Device at service.** Between the sent and received dates it shows At service. It is not Overdue and leaves the in-date rate, so a long repair does not pull the rate down.
+- **Device retired or sold.** The manager marks it inactive with a reason. It leaves the valid rate, and the change is logged and shown in the export.
+- **Device at service.** Between the sent and received dates it shows At service. It is not Overdue and leaves the valid rate, so a long repair does not pull the rate down.
 - **Device not added yet.** Its data stays in the data source and appears on the board once a manager adds the device.
 - **Operator deletes the applied profile on the device.** Possible but rare, and not tracked in v1.
 - **Standard past its limit.** The profiling software does not accept it, so a profile cannot pass with one.
@@ -189,7 +189,7 @@ The failure reason panel is tested on a sample of failures with known causes, an
 |---|---|
 | Failure panel names the wrong cause and managers stop trusting it | Show the evidence behind every guess, say "Cause unclear" when no rule fires, and test on sample failures first |
 | Operators avoid profiling to stay off the failure list | The operator rule needs a new operator or repeated failures, and the wording is "Retraining suggested" |
-| Managers mark devices inactive to lift the in-date rate | Inactive changes are logged with a reason and shown in the export |
+| Managers mark devices inactive to lift the valid rate | Inactive changes are logged with a reason and shown in the export |
 | Devices are never added, so they stay off the board | Tell users to enrol the device when they buy it, since warranty needs registration. The board covers added devices only |
 | Brand customers read the export as per-run proof | The export states the period and the instruments it covers, in one line on page 1 |
 

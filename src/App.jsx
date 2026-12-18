@@ -360,7 +360,7 @@ function Board({ data, user, navigate }) {
         <section className="tw-rounded-xl tw-border tw-border-line tw-bg-white tw-p-4" aria-labelledby="site-comparison-title">
           <div className="tw-mb-2 tw-flex tw-flex-wrap tw-items-baseline tw-gap-x-4 tw-gap-y-1">
             <h2 id="site-comparison-title" className="tw-m-0 tw-font-heading tw-text-lg tw-font-semibold">Site comparison</h2>
-            <span className="tw-text-xs tw-text-muted">Lowest in-date rate first</span>
+            <span className="tw-text-xs tw-text-muted">Lowest valid rate first</span>
           </div>
           <div className="tw-overflow-x-auto tw-rounded-lg tw-border tw-border-line">
             <table className="tw-w-full tw-min-w-[900px] tw-table-fixed tw-border-collapse tw-bg-white tw-text-sm">
@@ -373,7 +373,7 @@ function Board({ data, user, navigate }) {
                   <th className="tw-px-3 tw-py-2 tw-text-right tw-font-semibold" style={{ width: '9%' }}>In date</th>
                   <th className="tw-px-3 tw-py-2 tw-text-right tw-font-semibold" style={{ width: '10%' }}>At service</th>
                   <th className="tw-px-3 tw-py-2 tw-text-right tw-font-semibold" style={{ width: '12%' }}>Latest attempt failed</th>
-                  <th className="tw-px-3 tw-py-2 tw-text-left tw-font-semibold" style={{ width: '20%' }}>In-date rate</th>
+                  <th className="tw-px-3 tw-py-2 tw-text-left tw-font-semibold" style={{ width: '20%' }}>Valid rate</th>
                 </tr>
               </thead>
               <tbody className="tw-divide-y tw-divide-[#E8ECF0]">
@@ -424,7 +424,7 @@ function Board({ data, user, navigate }) {
         {['Overdue', 'Expiring', 'In date', 'At service', 'New'].map((status) =>
           <div className="tw-flex tw-min-h-[100px] tw-flex-col tw-justify-center tw-gap-2 tw-rounded-xl tw-border tw-border-line tw-bg-white tw-p-4" key={status}><StatusChip status={status} tailwind /><strong className="tw-font-heading tw-text-4xl tw-font-semibold">{counts[status]}</strong></div>)}
         <div className="tw-flex tw-min-h-[100px] tw-flex-col tw-justify-center tw-gap-2 tw-rounded-xl tw-border tw-border-line tw-bg-white tw-p-4"><span className="tw-text-sm tw-font-semibold">Latest attempt failed</span><strong className="tw-font-heading tw-text-4xl tw-font-semibold">{failed}</strong></div>
-        <div className="tw-flex tw-min-h-[100px] tw-flex-col tw-justify-center tw-gap-2 tw-rounded-xl tw-border tw-border-line tw-bg-white tw-p-4"><span className="tw-text-sm tw-font-semibold">In-date rate</span><strong className="tw-font-heading tw-text-4xl tw-font-semibold">{rate}%</strong><small className="tw-text-xs tw-text-muted">{activeNotService.filter((row) => row.status === 'In date' || row.status === 'Expiring').length} of {activeNotService.length}</small></div>
+        <div className="tw-flex tw-min-h-[100px] tw-flex-col tw-justify-center tw-gap-2 tw-rounded-xl tw-border tw-border-line tw-bg-white tw-p-4"><span className="tw-text-sm tw-font-semibold">Valid rate</span><strong className="tw-font-heading tw-text-4xl tw-font-semibold">{rate}%</strong><small className="tw-text-xs tw-text-muted">{activeNotService.filter((row) => row.status === 'In date' || row.status === 'Expiring').length} of {activeNotService.length}</small></div>
       </section>
       {risks.length > 0 &&
         <section className="tw-rounded-xl tw-border tw-border-[#E3B5AD] tw-border-l-4 tw-border-l-overdue tw-bg-white tw-p-4">
