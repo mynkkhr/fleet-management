@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alerts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#16202A;background:#F4F6F8}
+.top{background:#fff;border-bottom:1px solid #DDE2E7}
+.top-in{max-width:1280px;margin:0 auto;padding:0 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;min-height:64px}
+.brand{font:600 16px/1.2 'Space Grotesk',Inter,sans-serif;display:flex;align-items:center;gap:10px}
+.nav{display:flex;flex-wrap:wrap;gap:4px}
+.nav a{font:500 14px/1 Inter,sans-serif;color:#2B3946;text-decoration:none;padding:15px 14px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;border-bottom:3px solid transparent}
+.nav a.on{color:#0F4C75;font-weight:600;border-bottom-color:#0F5C8C}
+.who{font-size:13px;line-height:1.35;text-align:right;color:#2B3946}
+.who b{display:block;font-weight:600;color:#16202A}
+.page{max-width:1280px;margin:0 auto;padding:32px 32px 56px;display:flex;flex-direction:column;gap:24px}
+.ph h1{margin:0;font:600 30px/1.15 'Space Grotesk',Inter,sans-serif}
+.ph p{margin:6px 0 0;font-size:14px;color:#556372}
+.cols{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:start}
+.card{background:#fff;border:1px solid #DDE2E7;border-radius:10px}
+.card h2{margin:0;font:600 18px/1.2 'Space Grotesk',Inter,sans-serif}
+.hd{padding:18px 22px 14px;border-bottom:1px solid #E8ECF0}
+.hd p{margin:4px 0 0;font-size:13px;color:#556372;line-height:1.5}
+.flt{display:flex;flex-wrap:wrap;gap:8px;padding:14px 22px;border-bottom:1px solid #E8ECF0}
+.pill{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;box-sizing:border-box;font:500 13px/1 Inter,sans-serif;border:1px solid #8795A3;border-radius:999px;background:#fff}
+.pill.on{background:#0F5C8C;border-color:#0F5C8C;color:#fff;font-weight:600}
+.al{display:grid;grid-template-columns:12px 1fr auto;gap:14px;padding:16px 22px;border-bottom:1px solid #E8ECF0;align-items:start}
+.al:last-child{border-bottom:0}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:6px;background:#0F5C8C}
+.dot.r{background:transparent;border:2px solid #B9C2CB;box-sizing:border-box}
+.ttl{font:600 15px/1.35 Inter,sans-serif}
+.dsc{font-size:13px;color:#3D4B59;line-height:1.5;margin-top:3px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:8px;font-size:12px;color:#556372}
+.chip{display:inline-flex;align-items:center;gap:6px;font:600 12px/1 Inter,sans-serif;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.chip i{font-style:normal;font-size:9px}
+.lk{font:600 13px/1 Inter,sans-serif;color:#0F4C75;text-decoration:none;white-space:nowrap;padding:6px 0}
+.dt{font-size:12px;color:#556372;white-space:nowrap}
+.side{display:flex;flex-direction:column;gap:24px}
+.lab{font:600 11px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#556372;margin:0 0 10px}
+.toast{background:#fff;border:1px solid #DDE2E7;border-left:5px solid #A12A1B;border-radius:10px;padding:16px 18px;box-shadow:0 8px 24px rgba(22,32,42,.14);display:flex;flex-direction:column;gap:6px}
+.toast .tt{font:600 15px/1.35 Inter,sans-serif;display:flex;gap:8px;align-items:center}
+.toast p{margin:0;font-size:13px;color:#3D4B59;line-height:1.5}
+.tb{display:flex;gap:10px;margin-top:8px}
+.b1{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:8px;background:#0F5C8C;color:#fff;font:600 13px/1 Inter,sans-serif;text-decoration:none}
+.b2{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:8px;background:#fff;color:#16202A;border:1px solid #8795A3;font:600 13px/1 Inter,sans-serif;text-decoration:none}
+.mail{background:#fff;border:1px solid #DDE2E7;border-radius:10px;overflow:hidden}
+.mh{background:#F8F9FA;border-bottom:1px solid #E8ECF0;padding:14px 18px;font-size:13px;line-height:1.7;color:#3D4B59}
+.mh b{color:#16202A}
+.mb{padding:20px 22px;display:flex;flex-direction:column;gap:14px;font-size:14px;line-height:1.55}
+.mb h3{margin:0;font:600 16px/1.2 'Space Grotesk',Inter,sans-serif}
+.mb p{margin:0}
+.mt{width:100%;border-collapse:collapse;border:1px solid #DDE2E7}
+.mt th,.mt td{text-align:left;padding:9px 10px;font-size:13px;border-bottom:1px solid #E8ECF0}
+.mt th{background:#F8F9FA;font:600 12px/1.3 Inter,sans-serif;color:#3D4B59}
+.foot{font-size:12px;color:#556372;line-height:1.5}
+.note{font-size:12px;color:#556372;line-height:1.5;margin:0}
+</style>
+</helmet>
+<div>
+<header class="top"><div class="top-in">
+<div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F5C8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 1 0 18M12 3v18"></path></svg>Fleet management for Color Instruments</div>
+<nav class="nav" aria-label="Main"><a href="Board-Group.dc.html">Fleet board</a><a href="Color-Standards.dc.html">Color standards</a><a href="Proof-Export.dc.html">Proof export</a><a href="Alerts.dc.html" class="on" aria-current="page">Alerts</a></nav>
+<div class="who"><b>Ritu Menon</b>Group quality manager, Halden Packaging Group</div>
+</div></header>
+<main class="page">
+<div class="ph"><h1>Alerts</h1><p>In-app alerts and a daily email digest</p></div>
+<div class="cols">
+<section class="card">
+<div class="hd"><h2>Recent alerts</h2></div>
+<div class="flt"><span class="pill on">All</span><span class="pill">Became Expiring</span><span class="pill">Became Overdue</span><span class="pill">Standards</span><span class="pill">Licenses</span></div>
+<div class="al"><span class="dot"></span><div><div class="ttl">VH2-237207 became Expiring</div><div class="dsc">Profile valid until 18 Dec 2026</div><div class="meta"><span class="chip" style="color:#7A4B00;background:#FDF0D2"><i aria-hidden="true">&#9650;</i>Expiring</span><span>Chennai</span></div></div><div><div class="dt">11 Dec 2026</div><a class="lk" href="Instrument-Detail.dc.html">View instrument</a></div></div>
+<div class="al"><span class="dot"></span><div><div class="ttl">VH2-265030 became Expiring</div><div class="dsc">Profile valid until 17 Dec 2026</div><div class="meta"><span class="chip" style="color:#7A4B00;background:#FDF0D2"><i aria-hidden="true">&#9650;</i>Expiring</span><span>Pune</span></div></div><div><div class="dt">10 Dec 2026</div><a class="lk" href="Instrument-Detail.dc.html">View instrument</a></div></div>
+<div class="al"><span class="dot"></span><div><div class="ttl">VB5-667740 became Expiring</div><div class="dsc">Profile valid until 14 Dec 2026. License ends 13 Dec 2026</div><div class="meta"><span class="chip" style="color:#7A4B00;background:#FDF0D2"><i aria-hidden="true">&#9650;</i>Expiring</span><span>Pune</span></div></div><div><div class="dt">7 Dec 2026</div><a class="lk" href="Instrument-Detail.dc.html">View instrument</a></div></div>
+<div class="al"><span class="dot r"></span><div><div class="ttl">VH2-877130 became Expiring</div><div class="dsc">Profile valid until 13 Dec 2026</div><div class="meta"><span class="chip" style="color:#7A4B00;background:#FDF0D2"><i aria-hidden="true">&#9650;</i>Expiring</span><span>Ahmedabad</span></div></div><div><div class="dt">6 Dec 2026</div><a class="lk" href="Instrument-Detail.dc.html">View instrument</a></div></div>
+<div class="al"><span class="dot r"></span><div><div class="ttl">VH2-822117 became Overdue</div><div class="dsc">Last passing profile 6 Nov 2026</div><div class="meta"><span class="chip" style="color:#A12A1B;background:#FBE9E6"><i aria-hidden="true">&#9632;</i>Overdue</span><span>Pune</span></div></div><div><div class="dt">6 Dec 2026</div><a class="lk" href="Instrument-Detail.dc.html">View instrument</a></div></div>
+<div class="al"><span class="dot r"></span><div><div class="ttl">VH2-616440 is Overdue, never profiled</div><div class="dsc">Added 5 Dec 2026</div><div class="meta"><span class="chip" style="color:#A12A1B;background:#FBE9E6"><i aria-hidden="true">&#9632;</i>Overdue</span><span>Ahmedabad</span></div></div><div><div class="dt">5 Dec 2026</div><a class="lk" href="Instrument-Detail.dc.html">View instrument</a></div></div>
+<div class="al"><span class="dot r"></span><div><div class="ttl">Standard C433146 has 1 usage left</div><div class="dsc">25 of 26 usages. Expires 17 Dec 2026</div><div class="meta"><span class="chip" style="color:#7A4B00;background:#FDF0D2"><i aria-hidden="true">&#9650;</i>Standard</span><span>Pune</span></div></div><div><div class="dt">5 Dec 2026</div><a class="lk" href="Color-Standards.dc.html">View standard</a></div></div>
+<div class="al"><span class="dot r"></span><div><div class="ttl">VH2-113866 became Overdue</div><div class="dsc">Last passing profile 31 Oct 2026</div><div class="meta"><span class="chip" style="color:#A12A1B;background:#FBE9E6"><i aria-hidden="true">&#9632;</i>Overdue</span><span>Chennai</span></div></div><div><div class="dt">30 Nov 2026</div><a class="lk" href="Instrument-Detail.dc.html">View instrument</a></div></div>
+<div class="al"><span class="dot r"></span><div><div class="ttl">License for VB5-879558 expired</div><div class="dsc">Cannot re-profile after 23 Dec 2026, when the profile ends</div><div class="meta"><span class="chip" style="color:#7A4B00;background:#FDF0D2"><i aria-hidden="true">&#9650;</i>License</span><span>Chennai</span></div></div><div><div class="dt">30 Nov 2026</div><a class="lk" href="Instrument-Detail.dc.html">View instrument</a></div></div>
+</section>
+<div class="side">
+<section>
+<p class="lab">In-app pop-ups</p>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="toast" role="status" style="border-left-color:#B7791F"><div class="tt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B7791F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>VH2-237207 is now Expiring</div><p>Chennai &middot; profile valid until 18 Dec 2026</p><div class="tb"><a class="b1" href="Instrument-Detail.dc.html">View instrument</a><a class="b2" href="#dismiss">Dismiss</a></div></div>
+<div class="toast" role="status" style="border-left-color:#A12A1B"><div class="tt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A12A1B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>VH2-822117 is now Overdue</div><p>Pune &middot; last passing profile 6 Nov 2026</p><div class="tb"><a class="b1" href="Instrument-Detail.dc.html">View instrument</a><a class="b2" href="#dismiss">Dismiss</a></div></div>
+</div>
+</section>
+<section>
+<p class="lab">Daily email digest</p>
+<div class="mail">
+<div class="mh"><b>To:</b> ritu.menon@haldenpack.example<br><b>Subject:</b> Fleet digest, 6 December 2026: 1 Expiring, 1 Overdue</div>
+<div class="mb">
+<h3>Became Expiring today (1)</h3>
+<table class="mt"><thead><tr><th scope="col">Instrument</th><th scope="col">Site</th><th scope="col">Profile valid until</th></tr></thead>
+<tbody><tr><td><b>VH2-877130</b></td><td>Ahmedabad</td><td>13 Dec 2026</td></tr></tbody></table>
+<h3>Became Overdue today (1)</h3>
+<table class="mt"><thead><tr><th scope="col">Instrument</th><th scope="col">Site</th><th scope="col">Last passing profile</th></tr></thead>
+<tbody><tr><td><b>VH2-822117</b></td><td>Pune</td><td>6 Nov 2026</td></tr></tbody></table>
+<p><a class="lk" href="Board-Group.dc.html">Open the fleet board</a></p>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main></div>
+
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

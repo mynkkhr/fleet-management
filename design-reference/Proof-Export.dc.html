@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Proof export</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#16202A;background:#F4F6F8}
+.top{background:#fff;border-bottom:1px solid #DDE2E7}
+.top-in{max-width:1280px;margin:0 auto;padding:0 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;min-height:64px}
+.brand{font:600 16px/1.2 'Space Grotesk',Inter,sans-serif;display:flex;align-items:center;gap:10px}
+.nav{display:flex;flex-wrap:wrap;gap:4px}
+.nav a{font:500 14px/1 Inter,sans-serif;color:#2B3946;text-decoration:none;padding:15px 14px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;border-bottom:3px solid transparent}
+.nav a.on{color:#0F4C75;font-weight:600;border-bottom-color:#0F5C8C}
+.who{font-size:13px;line-height:1.35;text-align:right;color:#2B3946}
+.who b{display:block;font-weight:600;color:#16202A}
+.page{max-width:1280px;margin:0 auto;padding:32px 32px 56px;display:flex;flex-direction:column;gap:24px}
+.ph h1{margin:0;font:600 30px/1.15 'Space Grotesk',Inter,sans-serif}
+.ph p{margin:6px 0 0;font-size:14px;color:#556372}
+.card{background:#fff;border:1px solid #DDE2E7;border-radius:10px;padding:20px 22px}
+.opts{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:flex-end}
+.fld{display:flex;flex-direction:column;gap:6px;font:600 13px/1.2 Inter,sans-serif}
+.box{font:400 14px/1 Inter,sans-serif;border:1px solid #8795A3;border-radius:8px;min-height:44px;box-sizing:border-box;padding:0 14px;display:flex;align-items:center;min-width:190px;background:#fff}
+.segs{display:flex;gap:0}
+.seg{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;box-sizing:border-box;font:500 14px/1 Inter,sans-serif;border:1px solid #8795A3;background:#fff}
+.seg:first-child{border-radius:8px 0 0 8px}.seg:last-child{border-radius:0 8px 8px 0;border-left:0}
+.seg.on{background:#0F5C8C;border-color:#0F5C8C;color:#fff;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 Inter,sans-serif;color:#fff;background:#0F5C8C;border:0;border-radius:8px;padding:0 20px;min-height:44px;margin-left:auto}
+.hint{font-size:12px;color:#556372;margin:12px 0 0}
+.doc{background:#fff;border:1px solid #DDE2E7;border-radius:10px;box-shadow:0 6px 22px rgba(22,32,42,.08);padding:36px 40px;display:flex;flex-direction:column;gap:22px}
+.dh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;border-bottom:2px solid #16202A;padding-bottom:16px}
+.dh h2{margin:0;font:600 24px/1.2 'Space Grotesk',Inter,sans-serif}
+.dh p{margin:4px 0 0;font-size:13px;color:#3D4B59;line-height:1.5}
+.dh .r{text-align:right}
+.prev{font:600 11px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#556372;margin-bottom:-10px}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sum div{border:1px solid #DDE2E7;border-radius:8px;padding:12px 14px}
+.sn{font:600 26px/1 'Space Grotesk',Inter,sans-serif}
+.sl{font-size:12px;color:#3D4B59;margin-top:6px;line-height:1.35}
+h3{margin:0;font:600 16px/1.2 'Space Grotesk',Inter,sans-serif}
+table.t{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #DDE2E7;border-radius:8px;overflow:clip}
+.t th,.t td{text-align:left;padding:10px 12px;font-size:13px;border-bottom:1px solid #E8ECF0;vertical-align:top}
+.t thead th{font:600 12px/1.3 Inter,sans-serif;color:#3D4B59;background:#F8F9FA;vertical-align:bottom}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+.t .ser{font-weight:600;color:#16202A;font-variant-numeric:tabular-nums;background:#fff}
+.t .n{text-align:right;font-variant-numeric:tabular-nums}
+.t thead th.n{text-align:right}
+.chip{display:inline-flex;align-items:center;gap:6px;font:600 12px/1 Inter,sans-serif;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.chip i{font-style:normal;font-size:9px}
+.bad{color:#A12A1B}.z{color:#556372}
+.notes{font-size:12px;color:#556372;line-height:1.6;margin:0;border-top:1px solid #DDE2E7;padding-top:14px}
+.rdo{position:absolute;opacity:0;pointer-events:none}
+.pdfv{display:flex;flex-direction:column;gap:24px}
+.csvv{display:none;flex-direction:column;gap:12px}
+#f-csv:checked ~ .pdfv{display:none}
+#f-csv:checked ~ .csvv{display:flex}
+.btn-csv{display:none}
+#f-csv:checked ~ .card .btn-pdf{display:none}
+#f-csv:checked ~ .card .btn-csv{display:inline-flex}
+#f-pdf:checked ~ .card .l-pdf,#f-csv:checked ~ .card .l-csv{background:#0F5C8C;border-color:#0F5C8C;color:#fff;font-weight:600}
+#f-pdf:focus-visible ~ .card .l-pdf,#f-csv:focus-visible ~ .card .l-csv{outline:2px solid #0F5C8C;outline-offset:2px}
+.seg{cursor:pointer}
+.sheet{border:1px solid #B9C2CB;border-radius:8px;overflow:auto;background:#fff}
+.sheet table{border-collapse:collapse;width:100%;font:13px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.sheet th,.sheet td{border:1px solid #DDE2E7;padding:7px 12px;text-align:left;white-space:nowrap}
+.sheet thead th{background:#EEF1F4;font:600 12px/1.3 Inter,sans-serif;color:#16202A;border-bottom:2px solid #B9C2CB}
+.sheet .rn{background:#EEF1F4;color:#556372;font-weight:400;text-align:right;width:44px}
+.sheet .fl{color:#A12A1B;font-weight:600}
+.sheet tbody tr:nth-child(even) td{background:#FAFBFC}
+.fname{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#3D4B59}
+.fname b{color:#16202A}
+</style>
+</helmet>
+<div>
+<header class="top"><div class="top-in">
+<div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F5C8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18M12 3v18"/></svg>Fleet management for Color Instruments</div>
+<nav class="nav" aria-label="Main"><a href="Board-Group.dc.html">Fleet board</a><a href="Color-Standards.dc.html">Color standards</a><a href="Proof-Export.dc.html" class="on" aria-current="page">Proof export</a><a href="Alerts.dc.html">Alerts</a></nav>
+<div class="who"><b>Ritu Menon</b>Group quality manager, Halden Packaging Group</div>
+</div></header>
+<main class="page">
+<input type="radio" name="fmt" id="f-pdf" class="rdo" checked><input type="radio" name="fmt" id="f-csv" class="rdo">
+<div class="ph"><h1>Proof export</h1></div>
+<section class="card">
+<div class="opts">
+<label class="fld">Period<span class="box">Last 12 months &middot; 12 Dec 2025 to 11 Dec 2026</span></label>
+<label class="fld">Site<span class="box" style="min-width:150px">All sites</span></label>
+<div class="fld">Format<div class="segs"><label for="f-pdf" class="seg l-pdf">PDF</label><label for="f-csv" class="seg l-csv">CSV</label></div></div>
+<a class="btn btn-pdf" href="#download"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download PDF</a>
+<a class="btn btn-csv" href="#download"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download CSV</a>
+</div>
+</section>
+
+<div class="pdfv">
+<div class="prev">Preview of the PDF</div>
+<section class="doc">
+<div class="dh">
+<div><h2>Instrument profiling record</h2><p>Halden Packaging Group &middot; All sites (Pune, Chennai, Ahmedabad)<br>Period: 12 Dec 2025 to 11 Dec 2026</p></div>
+<div class="r"><p>Generated 12 Dec 2026<br>by Ritu Menon<br>Fleet management for Color Instruments</p></div>
+</div>
+<div class="sum">
+<div><div class="sn">23</div><div class="sl">Instruments in the record, including 2 at service</div></div>
+<div><div class="sn">9</div><div class="sl">Instruments with no Overdue days</div></div>
+<div><div class="sn bad">180</div><div class="sl">Total days Overdue across instruments</div></div>
+<div><div class="sn">2</div><div class="sl">Instruments marked inactive, with reasons</div></div>
+</div>
+<h3>Days Overdue in the period</h3>
+<table class="t">
+<thead><tr><th scope="col">Instrument</th><th scope="col">Site</th><th scope="col">Status on 11 Dec</th><th scope="col" class="n">Days Overdue</th><th scope="col">Dates Overdue</th><th scope="col" class="n">Attempts in period</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="ser">VH2-994251</th><td>Ahmedabad</td><td><span class="chip" style="color:#A12A1B;background:#FBE9E6"><i aria-hidden="true">&#9632;</i>Overdue</span></td><td class="n"><b class="bad">45</b></td><td>28 Oct – 11 Dec</td><td class="n">12 passed, 0 failed</td></tr>
+<tr><th scope="row" class="ser">VH2-418972</th><td>Pune</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>In date</span></td><td class="n"><b class="bad">27</b></td><td>29 Jul – 24 Aug</td><td class="n">14 passed, 2 failed</td></tr>
+<tr><th scope="row" class="ser">VH2-383233</th><td>Pune</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>In date</span></td><td class="n"><b class="bad">17</b></td><td>12–22 Aug, 22–27 Sep</td><td class="n">14 passed, 3 failed</td></tr>
+<tr><th scope="row" class="ser">VH2-746857</th><td>Chennai</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>In date</span></td><td class="n"><b class="bad">13</b></td><td>28 Aug – 9 Sep</td><td class="n">15 passed, 2 failed</td></tr>
+<tr><th scope="row" class="ser">VH2-113866</th><td>Chennai</td><td><span class="chip" style="color:#A12A1B;background:#FBE9E6"><i aria-hidden="true">&#9632;</i>Overdue</span></td><td class="n"><b class="bad">12</b></td><td>30 Nov – 11 Dec</td><td class="n">13 passed, 0 failed</td></tr>
+<tr><th scope="row" class="ser">VB5-879558</th><td>Chennai</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>In date</span></td><td class="n"><b class="bad">11</b></td><td>10–20 Jul</td><td class="n">12 passed, 0 failed</td></tr>
+<tr><th scope="row" class="ser">VH2-586900</th><td>Ahmedabad</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>In date</span></td><td class="n"><b class="bad">11</b></td><td>15–22 Aug, 22–24 Sep</td><td class="n">15 passed, 2 failed</td></tr>
+<tr><th scope="row" class="ser">VH2-343174</th><td>Ahmedabad</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>In date</span></td><td class="n"><b class="bad">10</b></td><td>16 Jul, 30 Jul – 1 Aug, 24–29 Sep</td><td class="n">13 passed, 5 failed</td></tr>
+<tr><th scope="row" class="ser">VH2-779832</th><td>Chennai</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>In date</span></td><td class="n"><b class="bad">9</b></td><td>28 Aug – 5 Sep</td><td class="n">15 passed, 3 failed</td></tr>
+<tr><th scope="row" class="ser">VH2-265030</th><td>Pune</td><td><span class="chip" style="color:#7A4B00;background:#FDF0D2"><i aria-hidden="true">&#9650;</i>Expiring</span></td><td class="n"><b class="bad">8</b></td><td>30 Jul – 6 Aug</td><td class="n">13 passed, 0 failed</td></tr>
+<tr><th scope="row" class="ser">VH2-204190</th><td>Pune</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>In date</span></td><td class="n"><b class="bad">7</b></td><td>2–4 Apr, 5–8 May</td><td class="n">14 passed, 4 failed</td></tr>
+<tr><th scope="row" class="ser">VH2-822117</th><td>Pune</td><td><span class="chip" style="color:#A12A1B;background:#FBE9E6"><i aria-hidden="true">&#9632;</i>Overdue</span></td><td class="n"><b class="bad">6</b></td><td>6–11 Dec</td><td class="n">14 passed, 0 failed</td></tr>
+<tr><th scope="row" class="ser">VH2-877130</th><td>Ahmedabad</td><td><span class="chip" style="color:#7A4B00;background:#FDF0D2"><i aria-hidden="true">&#9650;</i>Expiring</span></td><td class="n"><b class="bad">4</b></td><td>21–24 Aug</td><td class="n">13 passed, 2 failed</td></tr>
+<tr><th scope="row" class="ser">VB5-484306</th><td>Chennai</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>In date</span></td><td class="n"><span class="z">0</span></td><td>No gaps</td><td class="n">14 passed, 1 failed</td></tr>
+<tr><th scope="row" class="ser">VB5-494716</th><td>Ahmedabad</td><td><span class="chip" style="color:#234E86;background:#E4ECF8"><i aria-hidden="true">&#9670;</i>At service</span></td><td class="n"><span class="z">0</span></td><td>No gaps</td><td class="n">13 passed, 0 failed</td></tr>
+<tr><th scope="row" class="ser">VB5-667740</th><td>Pune</td><td><span class="chip" style="color:#7A4B00;background:#FDF0D2"><i aria-hidden="true">&#9650;</i>Expiring</span></td><td class="n"><span class="z">0</span></td><td>No gaps</td><td class="n">14 passed, 0 failed</td></tr>
+<tr><th scope="row" class="ser">VB5-769667</th><td>Pune</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>In date</span></td><td class="n"><span class="z">0</span></td><td>No gaps</td><td class="n">14 passed, 1 failed</td></tr>
+<tr><th scope="row" class="ser">VB5-958485</th><td>Ahmedabad</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>In date</span></td><td class="n"><span class="z">0</span></td><td>No gaps</td><td class="n">14 passed, 1 failed</td></tr>
+<tr><th scope="row" class="ser">VH2-237207</th><td>Chennai</td><td><span class="chip" style="color:#7A4B00;background:#FDF0D2"><i aria-hidden="true">&#9650;</i>Expiring</span></td><td class="n"><span class="z">0</span></td><td>No gaps</td><td class="n">15 passed, 2 failed</td></tr>
+<tr><th scope="row" class="ser">VH2-398453</th><td>Pune</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>In date</span></td><td class="n"><span class="z">0</span></td><td>No gaps</td><td class="n">14 passed, 1 failed</td></tr>
+<tr><th scope="row" class="ser">VH2-610792</th><td>Pune</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>In date</span></td><td class="n"><span class="z">0</span></td><td>No gaps</td><td class="n">13 passed, 0 failed</td></tr>
+<tr><th scope="row" class="ser">VH2-616440</th><td>Ahmedabad</td><td><span class="chip" style="color:#A12A1B;background:#FBE9E6"><i aria-hidden="true">&#9632;</i>Overdue</span></td><td class="n">Never profiled</td><td>No passing profile in the period</td><td class="n">0 passed, 0 failed</td></tr>
+<tr><th scope="row" class="ser">VH2-925075</th><td>Chennai</td><td><span class="chip" style="color:#234E86;background:#E4ECF8"><i aria-hidden="true">&#9670;</i>At service</span></td><td class="n"><span class="z">0</span></td><td>No gaps</td><td class="n">13 passed, 4 failed</td></tr>
+</tbody>
+</table>
+<h3>Instruments marked inactive</h3>
+<table class="t">
+<thead><tr><th scope="col">Instrument</th><th scope="col">Site</th><th scope="col">Marked inactive</th><th scope="col">By</th><th scope="col">Reason</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="ser">VH2-777894</th><td>Pune</td><td>30 Sep 2026</td><td>Arjun Deshmukh</td><td>Sold to another company</td></tr>
+<tr><th scope="row" class="ser">VH2-187292</th><td>Chennai</td><td>18 Jun 2026</td><td>Kavya Raman</td><td>Retired after lens failure beyond repair</td></tr>
+</tbody>
+</table>
+</section>
+</div>
+<div class="csvv">
+<div class="prev" style="margin-bottom:0">Preview of the CSV file</div>
+<div class="fname"><span><b>File:</b> test-records_all-sites_2025-12-12_to_2026-12-11.csv</span><span><b>Rows:</b> 353 test records</span><span><b>Preview:</b> latest 25</span></div>
+<div class="sheet">
+<table>
+<thead><tr><th scope="col" class="rn"></th><th scope="col">Instrument serial no.</th><th scope="col">Site</th><th scope="col">Test start date</th><th scope="col">Standard serial no.</th><th scope="col">Test result</th><th scope="col">Operator name</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="rn">1</th><td>VH2-398453</td><td>Pune</td><td>2026-12-11 14:20</td><td>C916561</td><td class="fl">Fail</td><td>Sneha Joshi</td></tr>
+<tr><th scope="row" class="rn">2</th><td>VH2-779832</td><td>Chennai</td><td>2026-12-11 11:15</td><td>C199337</td><td class="fl">Fail</td><td>Divya Narayanan</td></tr>
+<tr><th scope="row" class="rn">3</th><td>VH2-779832</td><td>Chennai</td><td>2026-12-10 10:30</td><td>C199337</td><td class="fl">Fail</td><td>Karthik Subramanian</td></tr>
+<tr><th scope="row" class="rn">4</th><td>VH2-586900</td><td>Ahmedabad</td><td>2026-12-10 09:01</td><td>C979326</td><td class="">Pass</td><td>Kiran Desai</td></tr>
+<tr><th scope="row" class="rn">5</th><td>VH2-383233</td><td>Pune</td><td>2026-12-09 10:05</td><td>C119055</td><td class="">Pass</td><td>Vikram Shinde</td></tr>
+<tr><th scope="row" class="rn">6</th><td>VH2-746857</td><td>Chennai</td><td>2026-12-07 10:20</td><td>C199337</td><td class="">Pass</td><td>Suresh Rajan</td></tr>
+<tr><th scope="row" class="rn">7</th><td>VH2-610792</td><td>Pune</td><td>2026-12-05 16:07</td><td>C433146</td><td class="">Pass</td><td>Sneha Joshi</td></tr>
+<tr><th scope="row" class="rn">8</th><td>VB5-958485</td><td>Ahmedabad</td><td>2026-12-05 15:40</td><td>T247686</td><td class="">Pass</td><td>Kiran Desai</td></tr>
+<tr><th scope="row" class="rn">9</th><td>VB5-484306</td><td>Chennai</td><td>2026-12-04 16:05</td><td>T477431</td><td class="">Pass</td><td>Suresh Rajan</td></tr>
+<tr><th scope="row" class="rn">10</th><td>VH2-418972</td><td>Pune</td><td>2026-12-03 13:17</td><td>C119055</td><td class="">Pass</td><td>Vikram Shinde</td></tr>
+<tr><th scope="row" class="rn">11</th><td>VB5-769667</td><td>Pune</td><td>2026-12-01 12:35</td><td>T868494</td><td class="">Pass</td><td>Rohan Kulkarni</td></tr>
+<tr><th scope="row" class="rn">12</th><td>VH2-398453</td><td>Pune</td><td>2026-11-28 13:37</td><td>C916561</td><td class="">Pass</td><td>Vikram Shinde</td></tr>
+<tr><th scope="row" class="rn">13</th><td>VH2-779832</td><td>Chennai</td><td>2026-11-27 09:47</td><td>C199337</td><td class="">Pass</td><td>Suresh Rajan</td></tr>
+<tr><th scope="row" class="rn">14</th><td>VH2-204190</td><td>Pune</td><td>2026-11-24 10:34</td><td>C916561</td><td class="">Pass</td><td>Rohan Kulkarni</td></tr>
+<tr><th scope="row" class="rn">15</th><td>VB5-879558</td><td>Chennai</td><td>2026-11-23 16:59</td><td>T477431</td><td class="">Pass</td><td>Karthik Subramanian</td></tr>
+<tr><th scope="row" class="rn">16</th><td>VH2-343174</td><td>Ahmedabad</td><td>2026-11-21 14:45</td><td>C979326</td><td class="">Pass</td><td>Jignesh Parmar</td></tr>
+<tr><th scope="row" class="rn">17</th><td>VB5-494716</td><td>Ahmedabad</td><td>2026-11-20 10:36</td><td>T247686</td><td class="">Pass</td><td>Hetal Mehta</td></tr>
+<tr><th scope="row" class="rn">18</th><td>VH2-237207</td><td>Chennai</td><td>2026-11-18 11:14</td><td>C236310</td><td class="">Pass</td><td>Divya Narayanan</td></tr>
+<tr><th scope="row" class="rn">19</th><td>VH2-265030</td><td>Pune</td><td>2026-11-17 12:55</td><td>C147815</td><td class="">Pass</td><td>Vikram Shinde</td></tr>
+<tr><th scope="row" class="rn">20</th><td>VB5-667740</td><td>Pune</td><td>2026-11-14 14:52</td><td>T868494</td><td class="">Pass</td><td>Rohan Kulkarni</td></tr>
+<tr><th scope="row" class="rn">21</th><td>VH2-746857</td><td>Chennai</td><td>2026-11-14 11:12</td><td>C199337</td><td class="">Pass</td><td>Suresh Rajan</td></tr>
+<tr><th scope="row" class="rn">22</th><td>VH2-383233</td><td>Pune</td><td>2026-11-14 11:04</td><td>C119055</td><td class="">Pass</td><td>Vikram Shinde</td></tr>
+<tr><th scope="row" class="rn">23</th><td>VB5-958485</td><td>Ahmedabad</td><td>2026-11-13 13:43</td><td>T247686</td><td class="">Pass</td><td>Jignesh Parmar</td></tr>
+<tr><th scope="row" class="rn">24</th><td>VH2-877130</td><td>Ahmedabad</td><td>2026-11-13 12:17</td><td>C116660</td><td class="">Pass</td><td>Hetal Mehta</td></tr>
+<tr><th scope="row" class="rn">25</th><td>VH2-586900</td><td>Ahmedabad</td><td>2026-11-13 11:38</td><td>C979326</td><td class="">Pass</td><td>Nirav Shah</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2600}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

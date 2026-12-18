@@ -1,0 +1,10 @@
+service_id,device_serial,sent_date,received_date,work_done
+SV001,VH2-237207,2026-02-20,2026-03-01,Battery replacement
+SV002,VH2-204190,2026-03-23,2026-04-01,Lens replacement
+SV003,VB5-484306,2026-04-03,2026-04-10,White reference recalibration
+SV004,VH2-187292,2026-04-10,2026-04-24,Lens replacement
+SV005,VH2-746857,2026-04-28,2026-05-05,Deep cleaning
+SV006,VH2-383233,2026-05-05,2026-05-12,Annual servicing
+SV007,VH2-343174,2026-07-17,2026-07-29,Deep cleaning and white reference replacement
+SV008,VH2-925075,2026-11-03,,
+SV009,VB5-494716,2026-12-02,,

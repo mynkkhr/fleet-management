@@ -1,0 +1,26 @@
+device_serial,site_name,device_type,status_today,last_pass_date,days_since_last_pass,latest_attempt_result,days_overdue_in_history_period,license_status,license_expires_before_next_profile_due
+VH2-383233,Halden Pune Plant,handheld,In date,2026-12-09,3,Pass,17,,
+VH2-418972,Halden Pune Plant,handheld,In date,2026-12-03,9,Pass,27,,
+VH2-398453,Halden Pune Plant,handheld,In date,2026-11-28,14,Fail,0,,
+VH2-204190,Halden Pune Plant,handheld,In date,2026-11-24,18,Pass,7,,
+VH2-265030,Halden Pune Plant,handheld,Expiring,2026-11-17,25,Pass,8,,
+VH2-822117,Halden Pune Plant,handheld,Overdue,2026-11-06,36,Pass,6,,
+VH2-777894,Halden Pune Plant,handheld,Inactive,2026-09-12,91,Pass,0,,
+VH2-610792,Halden Pune Plant,handheld,In date,2026-12-05,7,Pass,0,,
+VB5-769667,Halden Pune Plant,benchtop,In date,2026-12-01,11,Pass,0,Valid,N
+VB5-667740,Halden Pune Plant,benchtop,Expiring,2026-11-14,28,Pass,0,Expiring,Y
+VH2-746857,Halden Chennai Plant,handheld,In date,2026-12-07,5,Pass,13,,
+VH2-779832,Halden Chennai Plant,handheld,In date,2026-11-27,15,Fail,9,,
+VH2-925075,Halden Chennai Plant,handheld,At service,2026-10-20,53,Fail,0,,
+VH2-113866,Halden Chennai Plant,handheld,Overdue,2026-10-31,42,Pass,12,,
+VH2-187292,Halden Chennai Plant,handheld,Inactive,2026-05-30,196,Pass,0,,
+VH2-237207,Halden Chennai Plant,handheld,Expiring,2026-11-18,24,Pass,0,,
+VB5-484306,Halden Chennai Plant,benchtop,In date,2026-12-04,8,Pass,0,Valid,N
+VB5-879558,Halden Chennai Plant,benchtop,In date,2026-11-23,19,Pass,11,Expired,Y
+VH2-586900,Halden Ahmedabad Plant,handheld,In date,2026-12-10,2,Pass,11,,
+VH2-343174,Halden Ahmedabad Plant,handheld,In date,2026-11-21,21,Pass,10,,
+VH2-877130,Halden Ahmedabad Plant,handheld,Expiring,2026-11-13,29,Pass,4,,
+VH2-994251,Halden Ahmedabad Plant,handheld,Overdue,2026-09-28,75,Pass,45,,
+VH2-616440,Halden Ahmedabad Plant,handheld,New,,,,,,
+VB5-958485,Halden Ahmedabad Plant,benchtop,In date,2026-12-05,7,Pass,0,Expiring,Y
+VB5-494716,Halden Ahmedabad Plant,benchtop,At service,2026-11-20,22,Pass,0,Valid,N

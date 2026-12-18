@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fleet board, group quality manager</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#16202A;background:#F4F6F8}
+.top{background:#fff;border-bottom:1px solid #DDE2E7}
+.top-in{max-width:1280px;margin:0 auto;padding:0 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;min-height:64px}
+.brand{font:600 16px/1.2 'Space Grotesk',Inter,sans-serif;color:#16202A;display:flex;align-items:center;gap:10px}
+.nav{display:flex;flex-wrap:wrap;gap:4px}
+.nav a{font:500 14px/1 Inter,sans-serif;color:#2B3946;text-decoration:none;padding:15px 14px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;border-bottom:3px solid transparent}
+.nav a:hover{color:#0F4C75}
+.nav a.on{color:#0F4C75;font-weight:600;border-bottom-color:#0F5C8C}
+.who{font-size:13px;line-height:1.35;text-align:right;color:#2B3946}
+.who b{display:block;font-weight:600;color:#16202A}
+.page{max-width:1280px;margin:0 auto;padding:32px 32px 56px;display:flex;flex-direction:column;gap:28px}
+.ph{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+.ph h1{margin:0;font:600 30px/1.15 'Space Grotesk',Inter,sans-serif}
+.ph p{margin:6px 0 0;font-size:14px;color:#556372}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 Inter,sans-serif;color:#fff;background:#0F5C8C;border:0;border-radius:8px;padding:0 18px;min-height:44px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#0B4A72}
+.btn:focus-visible{outline:2px solid #0F5C8C;outline-offset:2px}
+.note{font-size:12px;color:#556372;line-height:1.5;margin:0}
+.sec{display:flex;flex-direction:column;gap:10px}
+.sec h2{margin:0;font:600 18px/1.2 'Space Grotesk',Inter,sans-serif}
+.sec p{margin:0;font-size:13px;color:#556372}
+.cmp{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;overflow:clip;background:#fff;border:1px solid #DDE2E7;border-radius:10px}
+.cmp th{font:600 12px/1.3 Inter,sans-serif;color:#3D4B59;text-align:left;padding:10px 12px;background:#F8F9FA;border-bottom:1px solid #DDE2E7;vertical-align:bottom}
+.cmp td{padding:12px;border-bottom:1px solid #E8ECF0;vertical-align:middle;font-size:14px}
+.cmp tbody tr:last-child td{border-bottom:0}
+.cmp tfoot td{background:#F8F9FA;border-top:1px solid #DDE2E7;font-weight:600}
+.cmp .num{text-align:right;font-variant-numeric:tabular-nums}
+.cmp th.num{text-align:right}
+.site{font-weight:600;color:#0F4C75}
+.rate{display:flex;align-items:center;gap:10px}
+.rate-bar{flex:1;height:8px;background:#E8ECF0;border-radius:4px;overflow:hidden}
+.rate-fill{height:8px;background:#0F5C8C;border-radius:4px}
+.rate-n{font-weight:600;font-variant-numeric:tabular-nums;min-width:40px;text-align:right}
+.zero{color:#556372}
+.bad{color:#A12A1B;font-weight:600}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.tg{font-size:12px;color:#556372}
+.scr{max-height:268px;overflow:auto;border:1px solid #DDE2E7;border-radius:10px;background:#fff}
+.scr:focus-visible{outline:2px solid #0F5C8C;outline-offset:2px}
+.cmp{border:0;border-radius:0;overflow:visible}
+.cmp thead th{position:sticky;top:0;z-index:2}
+.cmp tbody th.site{text-align:left;padding:12px;font-size:14px;background:#fff;border-bottom:1px solid #E8ECF0}
+.cmp tbody tr:last-child th.site{border-bottom:0}
+.cmp tfoot th,.cmp tfoot td{position:sticky;bottom:0;z-index:2;background:#F8F9FA;border-top:1px solid #DDE2E7;text-align:left;padding:12px;font-size:14px;font-weight:600}
+.cmp tfoot td.num{text-align:right}
+</style>
+</helmet>
+<div>
+<header class="top">
+<div class="top-in">
+<div class="brand">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F5C8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18M12 3v18"/></svg>
+Fleet management for Color Instruments
+</div>
+<nav class="nav" aria-label="Main">
+<a href="Board-Group.dc.html" class="on" aria-current="page">Fleet board</a>
+<a href="Color-Standards.dc.html">Color standards</a>
+<a href="Proof-Export.dc.html">Proof export</a>
+<a href="Alerts.dc.html">Alerts</a>
+</nav>
+<div class="who"><b>Ritu Menon</b>Group quality manager, Halden Packaging Group</div>
+</div>
+</header>
+<main class="page">
+<div class="ph">
+<div>
+<h1>Fleet board</h1>
+<p>All sites. Data as of 12 December 2026.</p>
+</div>
+<a class="btn" href="Add-device.dc.html">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+Add device
+</a>
+</div>
+
+<section class="sec">
+<div class="sh"><h2>Site comparison</h2><span class="tg">Lowest in-date rate first</span></div>
+<div class="scr" role="region" aria-label="Site comparison, scrollable" tabindex="0">
+<table class="cmp">
+<thead>
+<tr>
+<th scope="col" style="width:20%">Site</th>
+<th scope="col" class="num" style="width:11%">Instruments counted</th>
+<th scope="col" class="num" style="width:9%">Overdue</th>
+<th scope="col" class="num" style="width:9%">Expiring</th>
+<th scope="col" class="num" style="width:9%">In date</th>
+<th scope="col" class="num" style="width:10%">At service</th>
+<th scope="col" class="num" style="width:12%">Latest attempt failed</th>
+<th scope="col" style="width:20%">In-date rate</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row" class="site">Ahmedabad</th><td class="num">6</td><td class="num bad">2</td><td class="num">1</td><td class="num">3</td><td class="num">1</td><td class="num zero">0</td><td><div class="rate"><div class="rate-bar"><div class="rate-fill" style="width:67%"></div></div><span class="rate-n">67%</span></div></td></tr>
+<tr><th scope="row" class="site">Chennai</th><td class="num">6</td><td class="num bad">1</td><td class="num">1</td><td class="num">4</td><td class="num">1</td><td class="num bad">2</td><td><div class="rate"><div class="rate-bar"><div class="rate-fill" style="width:83%"></div></div><span class="rate-n">83%</span></div></td></tr>
+<tr><th scope="row" class="site">Pune</th><td class="num">9</td><td class="num bad">1</td><td class="num">2</td><td class="num">6</td><td class="num zero">0</td><td class="num bad">1</td><td><div class="rate"><div class="rate-bar"><div class="rate-fill" style="width:89%"></div></div><span class="rate-n">89%</span></div></td></tr>
+</tbody>
+<tfoot>
+<tr><th scope="row">All sites</th><td class="num">21</td><td class="num">4</td><td class="num">4</td><td class="num">13</td><td class="num">2</td><td class="num">3</td><td><div class="rate"><div class="rate-bar"><div class="rate-fill" style="width:81%"></div></div><span class="rate-n">81%</span></div></td></tr>
+</tfoot>
+</table>
+</div>
+</section>
+
+<dc-import name="BoardTable" site="all" role="group" hint-size="100%,2200px"></dc-import>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

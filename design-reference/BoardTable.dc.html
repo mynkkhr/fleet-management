@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fleet board table</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#16202A;background:#F4F6F8}
+.fb{display:flex;flex-direction:column;gap:24px;font-family:Inter,system-ui,sans-serif;color:#16202A}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px}
+.tile{background:#fff;border:1px solid #DDE2E7;border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.tile-l{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;line-height:1.3;color:#2B3946}
+.tile-n{font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;font-size:34px;line-height:1;color:#16202A}
+.tile-s{font-size:12px;line-height:1.4;color:#556372}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:#E8ECF0;border-radius:10px}
+.seg-b{font:600 14px/1 Inter,sans-serif;color:#2B3946;background:transparent;border:0;border-radius:7px;padding:11px 16px;min-height:44px;cursor:pointer}
+.seg-b:hover{background:#F4F6F8}
+.seg-b:focus-visible{outline:2px solid #0F5C8C;outline-offset:2px}
+.seg-on{background:#fff;color:#0F4C75;box-shadow:0 1px 2px rgba(22,32,42,.18)}
+.own{display:flex;align-items:center;gap:10px;font-size:14px;color:#2B3946}
+.own b{background:#E4ECF8;color:#234E86;border-radius:999px;padding:8px 14px;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:12px;color:#3D4B59}
+.lg{display:flex;align-items:center;gap:7px}
+.lg i{display:block;flex:none}
+.lg-valid{width:22px;height:8px;background:#2E8B69}
+.lg-over{width:22px;height:8px;background:repeating-linear-gradient(135deg,#C8483A 0 3px,#FBE9E6 3px 6px)}
+.lg-svc{width:22px;height:14px;border:1px solid #5B759C;background:repeating-linear-gradient(135deg,#7D95B8 0 3px,#E4ECF8 3px 6px)}
+.lg-p{width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #17604A;box-sizing:border-box}
+.lg-f{width:9px;height:9px;background:#A12A1B;transform:rotate(45deg);margin:0 2px}
+.grp{display:flex;flex-direction:column;gap:10px}
+.gh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.gh h2{margin:0;font:600 18px/1.2 'Space Grotesk',Inter,sans-serif}
+.gh .ct{font:600 12px/1 Inter,sans-serif;background:#E8ECF0;color:#2B3946;border-radius:999px;padding:5px 9px}
+.gh p{margin:0;font-size:13px;color:#556372}
+.t{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;overflow:clip;background:#fff;border:1px solid #DDE2E7;border-radius:10px}
+.t th{font:600 12px/1.3 Inter,sans-serif;color:#3D4B59;text-align:left;padding:10px 12px;background:#F8F9FA;border-bottom:1px solid #DDE2E7;vertical-align:top}
+.t td{padding:10px 12px;border-bottom:1px solid #E8ECF0;vertical-align:middle;font-size:14px;line-height:1.35}
+.t tbody tr:last-child td{border-bottom:0}
+.t tbody tr:hover td{background:#F8FAFC}
+.axis{position:relative;height:16px;margin-top:6px;font-weight:500;color:#556372}
+.axis span{position:absolute;top:0;transform:translateX(-50%);font-size:11px}
+.axis span.td{transform:translateX(-100%);color:#16202A;font-weight:700}
+.sn{font:600 14px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:#16202A}
+.md{font-size:12px;color:#556372;margin-top:2px}
+.chip{display:inline-flex;align-items:center;gap:7px;font:600 13px/1 Inter,sans-serif;border-radius:999px;padding:7px 11px}
+.chip::before{content:"";display:block;width:8px;height:8px;background:currentColor}
+.c-over{background:#FBE9E6;color:#A12A1B}
+.c-over::before{transform:rotate(45deg)}
+.c-exp{background:#FDF0D2;color:#7A4B00}
+.c-exp::before{border-radius:50%}
+.c-in{background:#E1F3EA;color:#0E5C45}
+.c-in::before{border-radius:2px}
+.c-svc{background:#E4ECF8;color:#234E86}
+.c-svc::before{border-radius:50%;background:transparent;border:2px solid currentColor;box-sizing:border-box}
+.d1{font-weight:600}
+.d1-over{color:#A12A1B}
+.d2{font-size:12px;color:#556372;margin-top:2px}
+.tl{position:relative;height:28px;border-right:2px solid #16202A}
+.tl-base{position:absolute;left:0;right:0;top:11px;height:6px;background:#EEF1F4;border-radius:3px}
+.tl-v{position:absolute;top:10px;height:8px;background:#2E8B69}
+.tl-o{position:absolute;top:10px;height:8px;background:repeating-linear-gradient(135deg,#C8483A 0 3px,#FBE9E6 3px 6px)}
+.tl-s{position:absolute;top:5px;height:18px;border:1px solid #5B759C;box-sizing:border-box;background:repeating-linear-gradient(135deg,#7D95B8 0 3px,#E4ECF8 3px 6px)}
+.mk-p{position:absolute;top:9px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fff;border:2px solid #17604A;box-sizing:border-box}
+.mk-f{position:absolute;top:9px;width:10px;height:10px;margin-left:-5px;background:#A12A1B;border:1px solid #fff;box-sizing:border-box;transform:rotate(45deg)}
+.tl-never{display:flex;align-items:center;height:28px;border:0;font-size:12px;color:#556372;font-style:italic}
+.fl{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.flag{display:inline-flex;align-items:center;gap:6px;font:600 12px/1.2 Inter,sans-serif;border-radius:6px;padding:5px 8px}
+.flag svg{flex:none}
+.f-fail{background:#FBE9E6;color:#A12A1B}
+.f-warn{background:#FDF0D2;color:#7A4B00}
+.f-bad{background:#FBE9E6;color:#A12A1B}
+.f-none{font-size:12px;color:#556372}
+.open{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:8px;border:1px solid #DDE2E7;background:#fff;color:#0F4C75;cursor:pointer}
+.open:hover{background:#F1F5F9}
+.open:focus-visible{outline:2px solid #0F5C8C;outline-offset:2px}
+.srch{position:relative;display:flex;align-items:center}
+.srch svg{position:absolute;left:12px;pointer-events:none}
+.srch input{font:400 14px/1 Inter,sans-serif;color:#16202A;background:#fff;border:1px solid #8795A3;border-radius:8px;min-height:44px;box-sizing:border-box;padding:0 12px 0 38px;width:320px;max-width:100%}
+.srch input:focus-visible,.ddl:focus-visible{outline:2px solid #0F5C8C;outline-offset:1px;border-color:#0F5C8C}
+.ddl{font:500 14px/1 Inter,sans-serif;color:#16202A;background:#fff;border:1px solid #8795A3;border-radius:8px;min-height:44px;box-sizing:border-box;padding:0 12px;min-width:180px}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.rc{font-size:13px;color:#556372}
+.risk{background:#fff;border:1px solid #E3B5AD;border-left:5px solid #A12A1B;border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.risk h2{margin:0;font:600 18px/1.2 'Space Grotesk',Inter,sans-serif;display:flex;align-items:center;gap:10px;color:#7E1F13}
+.risk h2 .ct{font:600 12px/1 Inter,sans-serif;background:#FBE9E6;color:#A12A1B;border-radius:999px;padding:5px 9px}
+.rt{width:100%;border-collapse:collapse}
+.rt th{font:600 12px/1.3 Inter,sans-serif;color:#3D4B59;text-align:left;padding:6px 10px;border-bottom:1px solid #E8ECF0}
+.rt td{padding:10px;border-bottom:1px solid #F0F2F4;font-size:14px;vertical-align:middle}
+.rt tbody tr:last-child td{border-bottom:0}
+.lk-o{font:600 13px/1 Inter,sans-serif;color:#0F4C75;text-decoration:none;padding:10px 0;display:inline-block}
+.empty{text-align:center;padding:28px 12px;color:#556372;font-size:14px}
+.tl-never{font-style:normal}
+</style>
+</helmet>
+<div class="fb">
+
+<div class="tiles">
+<div class="tile"><div class="tile-l"><span class="chip c-over">Overdue</span></div><div class="tile-n">{{n.over}}</div></div>
+<div class="tile"><div class="tile-l"><span class="chip c-exp">Expiring</span></div><div class="tile-n">{{n.exp}}</div></div>
+<div class="tile"><div class="tile-l"><span class="chip c-in">In date</span></div><div class="tile-n">{{n.inn}}</div></div>
+<div class="tile"><div class="tile-l"><span class="chip c-svc">At service</span></div><div class="tile-n">{{n.svc}}</div></div>
+<div class="tile"><div class="tile-l"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A12A1B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>Latest attempt failed</div><div class="tile-n">{{n.failed}}</div></div>
+<div class="tile"><div class="tile-l">In-date rate</div><div class="tile-n">{{n.rate}}</div><div class="tile-s">{{n.rateOf}}</div></div>
+</div>
+
+<sc-if value="{{hasRisks}}" hint-placeholder-val="{{ true }}">
+<section class="risk" aria-labelledby="rk">
+<h2 id="rk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A12A1B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>At risk: cannot re-profile<span class="ct">{{riskCount}}</span></h2>
+<table class="rt">
+<thead><tr><th scope="col" style="width:24%">Instrument</th><th scope="col" style="width:12%">Site</th><th scope="col" style="width:24%">License</th><th scope="col" style="width:20%">Profile ends</th><th scope="col" style="width:12%">Status</th><th scope="col" style="width:8%"><br></th></tr></thead>
+<tbody>
+<sc-for list="{{risks}}" as="k" hint-placeholder-count="2">
+<tr>
+<td><div class="sn">{{k.serial}}</div><div class="md">{{k.model}}, {{k.kind}}</div></td>
+<td>{{k.site}}</td>
+<td><span class="flag f-bad"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></svg>{{k.licText}}</span></td>
+<td class="d1">{{k.pe}}</td>
+<td><span class="{{k.chip}}">{{k.status}}</span></td>
+<td><a class="lk-o" href="Instrument-Detail.dc.html">Open</a></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</section>
+</sc-if>
+
+<div class="bar">
+<div class="ctl">
+<div class="srch">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#556372" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+<input type="search" aria-label="Search instruments" placeholder="Search by serial number or model" value="{{q}}" onChange="{{onQ}}">
+</div>
+<sc-if value="{{isGroup}}" hint-placeholder-val="{{ true }}">
+<select class="ddl" aria-label="Site" value="{{sel}}" onChange="{{onSite}}">
+<sc-for list="{{siteOpts}}" as="o" hint-placeholder-count="4"><option value="{{o.val}}">{{o.label}}</option></sc-for>
+</select>
+</sc-if>
+<sc-if value="{{isSite}}" hint-placeholder-val="{{ false }}">
+<div class="own"><b>{{siteLabel}}</b></div>
+</sc-if>
+<span class="rc">{{countLabel}}</span>
+</div>
+<div class="legend" aria-label="Timeline key">
+<span class="lg"><i class="lg-valid"></i>Profile valid (30 days)</span>
+<span class="lg"><i class="lg-over"></i>No valid profile</span>
+<span class="lg"><i class="lg-svc"></i>At service</span>
+<span class="lg"><i class="lg-p"></i>Profile passed</span>
+<span class="lg"><i class="lg-f"></i>Attempt failed</span>
+</div>
+</div>
+
+<table class="t">
+<thead>
+<tr>
+<th scope="col" style="width:19%">Instrument</th>
+<th scope="col" style="width:9%">Site</th>
+<th scope="col" style="width:12%">Status</th>
+<th scope="col" style="width:14%">Last passing profile</th>
+<th scope="col" style="width:27%"><div>Last 6 months</div><div class="axis"><span style="left:10.4%">Jul</span><span style="left:27.3%">Aug</span><span style="left:44.3%">Sep</span><span style="left:60.7%">Oct</span><span style="left:77.6%">Nov</span><span style="left:94%">Dec</span></div></th>
+<th scope="col" style="width:14%">Flags</th>
+<th scope="col" style="width:5%"><br></th>
+</tr>
+</thead>
+<tbody>
+<sc-if value="{{noRows}}" hint-placeholder-val="{{ false }}"><tr><td colspan="7" class="empty">No instruments match</td></tr></sc-if>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<tr>
+<td><div class="sn">{{r.serial}}</div><div class="md">{{r.model}}, {{r.kind}}</div></td>
+<td>{{r.site}}</td>
+<td><span class="{{r.chip}}">{{r.status}}</span></td>
+<td><div class="{{r.d1cls}}">{{r.d1}}</div><div class="d2">{{r.d2}}</div></td>
+<td>
+<div class="tl">
+<div class="tl-base"></div>
+<sc-for list="{{r.valid}}" as="s" hint-placeholder-count="2"><div class="tl-v" style="{{s.css}}"></div></sc-for>
+<sc-for list="{{r.over}}" as="s" hint-placeholder-count="1"><div class="tl-o" style="{{s.css}}"></div></sc-for>
+<sc-for list="{{r.svc}}" as="s" hint-placeholder-count="1"><div class="tl-s" style="{{s.css}}"></div></sc-for>
+<sc-for list="{{r.passes}}" as="m" hint-placeholder-count="4"><div class="mk-p" style="{{m.css}}"></div></sc-for>
+<sc-for list="{{r.fails}}" as="m" hint-placeholder-count="1"><div class="mk-f" style="{{m.css}}"></div></sc-for>
+</div>
+<sc-if value="{{r.never}}" hint-placeholder-val="{{ false }}"><div class="tl-never">No profile yet</div></sc-if>
+</td>
+<td>
+<div class="fl">
+<sc-if value="{{r.failed}}" hint-placeholder-val="{{ false }}"><span class="flag f-fail"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>Latest attempt failed</span></sc-if>
+<sc-if value="{{r.licWarn}}" hint-placeholder-val="{{ false }}"><span class="flag f-warn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></svg>{{r.licText}}</span></sc-if>
+<sc-if value="{{r.licBad}}" hint-placeholder-val="{{ false }}"><span class="flag f-bad"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></svg>{{r.licText}}</span></sc-if>
+<sc-if value="{{r.noFlag}}" hint-placeholder-val="{{ false }}"><span class="f-none">None</span></sc-if>
+</div>
+</td>
+<td><a class="open" href="Instrument-Detail.dc.html" aria-label="{{r.openLabel}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"site":{"editor":null,"default":"all"},"role":{"editor":null,"default":"group"},"$preview":{"width":1280,"height":1200}}'>
+class Component extends DCLogic {
+  state = { site: null, q: '' };
+  renderVals() {
+    const T = 183;
+    const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const dstr = (day) => { const d = new Date(2026, 5, 12 + day); return d.getDate() + ' ' + MON[d.getMonth()]; };
+    const ROWS = [
+{s:'VH2-383233',m:'Vireo H200',t:'H',site:'Pune',st:'In date',d:3,l:'Pass',lic:'',le:'',pre:-22,ev:[[3,'P'],[31,'P'],[57,'F'],[72,'P'],[108,'P'],[130,'P'],[155,'P'],[180,'P']],sv:[]},
+{s:'VH2-418972',m:'Vireo H200',t:'H',site:'Pune',st:'In date',d:9,l:'Pass',lic:'',le:'',pre:-6,ev:[[17,'P'],[58,'F'],[74,'P'],[97,'P'],[122,'P'],[147,'P'],[174,'P']],sv:[]},
+{s:'VH2-398453',m:'Vireo H200',t:'H',site:'Pune',st:'In date',d:14,l:'Fail',lic:'',le:'',pre:-9,ev:[[18,'P'],[45,'P'],[71,'P'],[95,'P'],[122,'P'],[145,'P'],[169,'P'],[182,'F']],sv:[]},
+{s:'VH2-204190',m:'Vireo H200',t:'H',site:'Pune',st:'In date',d:18,l:'Pass',lic:'',le:'',pre:-10,ev:[[18,'P'],[43,'P'],[66,'P'],[89,'P'],[112,'P'],[139,'P'],[165,'P']],sv:[]},
+{s:'VH2-265030',m:'Vireo H200',t:'H',site:'Pune',st:'Expiring',d:25,l:'Pass',lic:'',le:'',pre:-7,ev:[[18,'P'],[56,'P'],[83,'P'],[111,'P'],[136,'P'],[158,'P']],sv:[]},
+{s:'VH2-822117',m:'Vireo H200',t:'H',site:'Pune',st:'Overdue',d:36,l:'Pass',lic:'',le:'',pre:-6,ev:[[22,'P'],[49,'P'],[75,'P'],[97,'P'],[119,'P'],[147,'P']],sv:[]},
+{s:'VH2-610792',m:'Vireo H200',t:'H',site:'Pune',st:'In date',d:7,l:'Pass',lic:'',le:'',pre:-23,ev:[[0,'P'],[28,'P'],[56,'P'],[80,'P'],[105,'P'],[130,'P'],[152,'P'],[176,'P']],sv:[]},
+{s:'VB5-769667',m:'Vireo B500',t:'B',site:'Pune',st:'In date',d:11,l:'Pass',lic:'Valid',le:'14 Aug 2027',pre:-11,ev:[[12,'P'],[38,'F'],[38,'P'],[66,'P'],[92,'P'],[119,'P'],[145,'P'],[172,'P']],sv:[]},
+{s:'VB5-667740',m:'Vireo B500',t:'B',site:'Pune',st:'Expiring',d:28,l:'Pass',lic:'Expiring',le:'13 Dec',pre:-20,ev:[[3,'P'],[29,'P'],[55,'P'],[77,'P'],[103,'P'],[127,'P'],[155,'P']],sv:[]},
+{s:'VH2-746857',m:'Vireo H200',t:'H',site:'Chennai',st:'In date',d:5,l:'Pass',lic:'',le:'',pre:-6,ev:[[20,'P'],[47,'P'],[74,'F'],[90,'P'],[102,'P'],[127,'P'],[155,'P'],[178,'P']],sv:[]},
+{s:'VH2-779832',m:'Vireo H200',t:'H',site:'Chennai',st:'In date',d:15,l:'Fail',lic:'',le:'',pre:-27,ev:[[0,'P'],[25,'P'],[47,'P'],[71,'F'],[86,'P'],[99,'P'],[122,'P'],[145,'P'],[168,'P'],[181,'F'],[182,'F']],sv:[]},
+{s:'VH2-925075',m:'Vireo H200',t:'H',site:'Chennai',st:'At service',d:53,l:'Fail',lic:'',le:'',pre:-2,ev:[[26,'P'],[52,'P'],[78,'P'],[102,'P'],[130,'P'],[137,'F'],[138,'F'],[139,'F'],[140,'F']],sv:[[144,183]]},
+{s:'VH2-113866',m:'Vireo H200',t:'H',site:'Chennai',st:'Overdue',d:42,l:'Pass',lic:'',le:'',pre:-13,ev:[[12,'P'],[39,'P'],[66,'P'],[88,'P'],[113,'P'],[141,'P']],sv:[]},
+{s:'VH2-237207',m:'Vireo H200',t:'H',site:'Chennai',st:'Expiring',d:24,l:'Pass',lic:'',le:'',pre:-7,ev:[[19,'F'],[19,'F'],[19,'P'],[43,'P'],[66,'P'],[88,'P'],[111,'P'],[133,'P'],[159,'P']],sv:[]},
+{s:'VB5-484306',m:'Vireo B500',t:'B',site:'Chennai',st:'In date',d:8,l:'Pass',lic:'Valid',le:'2 Mar 2027',pre:-6,ev:[[21,'P'],[48,'P'],[73,'P'],[98,'P'],[122,'P'],[147,'P'],[175,'P']],sv:[]},
+{s:'VB5-879558',m:'Vireo B500',t:'B',site:'Chennai',st:'In date',d:19,l:'Pass',lic:'Expired',le:'30 Nov',pre:-2,ev:[[39,'P'],[63,'P'],[89,'P'],[113,'P'],[141,'P'],[164,'P']],sv:[]},
+{s:'VH2-586900',m:'Vireo H200',t:'H',site:'Ahmedabad',st:'In date',d:2,l:'Pass',lic:'',le:'',pre:-13,ev:[[8,'P'],[34,'P'],[57,'F'],[72,'P'],[105,'P'],[132,'P'],[154,'P'],[181,'P']],sv:[]},
+{s:'VH2-343174',m:'Vireo H200',t:'H',site:'Ahmedabad',st:'In date',d:21,l:'Pass',lic:'',le:'',pre:-24,ev:[[4,'P'],[32,'F'],[32,'F'],[33,'F'],[34,'F'],[51,'P'],[58,'F'],[74,'P'],[110,'P'],[137,'P'],[162,'P']],sv:[[35,47]]},
+{s:'VH2-877130',m:'Vireo H200',t:'H',site:'Ahmedabad',st:'Expiring',d:29,l:'Pass',lic:'',le:'',pre:-7,ev:[[15,'P'],[40,'P'],[74,'F'],[74,'F'],[74,'P'],[101,'P'],[127,'P'],[154,'P']],sv:[]},
+{s:'VH2-994251',m:'Vireo H200',t:'H',site:'Ahmedabad',st:'Overdue',d:75,l:'Pass',lic:'',le:'',pre:-11,ev:[[15,'P'],[39,'P'],[62,'P'],[84,'P'],[108,'P']],sv:[]},
+{s:'VH2-616440',m:'Vireo H200',t:'H',site:'Ahmedabad',st:'Overdue',d:null,l:'',lic:'',le:'',pre:null,ev:[],sv:[]},
+{s:'VB5-958485',m:'Vireo B500',t:'B',site:'Ahmedabad',st:'In date',d:7,l:'Pass',lic:'Expiring',le:'29 Dec',pre:-14,ev:[[8,'P'],[31,'P'],[56,'P'],[78,'F'],[78,'P'],[101,'P'],[126,'P'],[154,'P'],[176,'P']],sv:[]},
+{s:'VB5-494716',m:'Vireo B500',t:'B',site:'Ahmedabad',st:'At service',d:22,l:'Pass',lic:'Valid',le:'9 Jun 2027',pre:-16,ev:[[10,'P'],[32,'P'],[60,'P'],[87,'P'],[113,'P'],[139,'P'],[161,'P']],sv:[[173,183]]}
+    ];
+    const pct = (x) => (x / T * 100).toFixed(2);
+    const span = (a, b) => 'left:' + pct(a) + '%;width:' + (pct(b) - pct(a)).toFixed(2) + '%';
+    const sel = this.state.site || this.props.site || 'all';
+    const role = this.props.role || 'group';
+    const q = (this.state.q || '').trim().toLowerCase();
+    const onQ = (e) => this.setState({ q: e.target.value });
+    const onSite = (e) => this.setState({ site: e.target.value });
+    const chipOf = { 'Overdue': 'chip c-over', 'Expiring': 'chip c-exp', 'In date': 'chip c-in', 'At service': 'chip c-svc' };
+    const rank = { 'Overdue': 0, 'Expiring': 1, 'In date': 2, 'At service': 3 };
+    const build = (r) => {
+      const passes = r.ev.filter((e) => e[1] === 'P').map((e) => e[0]);
+      const starts = passes.slice(); if (r.pre !== null) starts.push(r.pre);
+      starts.sort((a, b) => a - b);
+      const merged = [];
+      starts.forEach((p) => {
+        const a = p, b = p + 30;
+        if (merged.length && a <= merged[merged.length - 1][1]) merged[merged.length - 1][1] = Math.max(merged[merged.length - 1][1], b);
+        else merged.push([a, b]);
+      });
+      const valid = [], over = [];
+      merged.forEach((iv, i) => {
+        const a = Math.max(iv[0], 0), b = Math.min(iv[1], T);
+        if (b > a) valid.push({ css: span(a, b) });
+        const nextStart = i + 1 < merged.length ? merged[i + 1][0] : T;
+        const ga = Math.max(iv[1], 0), gb = Math.min(nextStart, T);
+        if (gb > ga) over.push({ css: span(ga, gb) });
+      });
+      const seen = {};
+      const mark = (e) => { seen[e[0]] = (seen[e[0]] || 0) + 1; return { css: 'left:' + (pct(e[0]) * 1 + (seen[e[0]] - 1) * 1.6).toFixed(2) + '%' }; };
+      const pm = r.ev.filter((e) => e[1] === 'P').map(mark);
+      const fm = r.ev.filter((e) => e[1] === 'F').map(mark);
+      const never = r.d === null;
+      let d1, d2, d1cls = 'd1';
+      if (never) { d1 = 'Never profiled'; d2 = 'Counts as Overdue'; d1cls = 'd1 d1-over'; }
+      else {
+        d1 = r.d + ' days ago';
+        d2 = dstr(T - r.d);
+        if (r.st === 'Overdue') d1cls = 'd1 d1-over';
+        if (r.st === 'At service') d2 = 'At service since ' + dstr(r.sv[0][0]);
+      }
+      const licWarn = r.lic === 'Expiring';
+      const licBad = r.lic === 'Expired';
+      const failed = r.l === 'Fail';
+      return {
+        serial: r.s, model: r.m, kind: r.t === 'H' ? 'handheld' : 'benchtop', site: r.site, status: r.st, chip: chipOf[r.st],
+        d1: d1, d2: d2, d1cls: d1cls, valid: valid, over: over, svc: r.sv.map((x) => ({ css: span(x[0], x[1]) })),
+        passes: pm, fails: fm, never: never, failed: failed, licWarn: licWarn, licBad: licBad,
+        licText: licBad ? 'License expired ' + r.le : 'License expires ' + r.le,
+        pe: never ? '' : dstr(T - r.d + 30),
+        risk: licBad || licWarn, noFlag: !failed && !licWarn && !licBad, openLabel: 'Open ' + r.s,
+        _st: r.st, _d: r.d === null ? 9999 : r.d, _l: r.l, _q: (r.s + ' ' + r.m + ' ' + r.site).toLowerCase()
+      };
+    };
+    const view = ROWS.filter((r) => sel === 'all' || r.site === sel).map(build);
+    const count = (st) => view.filter((r) => r._st === st).length;
+    const over = count('Overdue'), exp = count('Expiring'), inn = count('In date'), svc = count('At service');
+    const counted = over + exp + inn;
+    const rows = view.filter((r) => !q || r._q.indexOf(q) >= 0)
+      .sort((a, b) => rank[a._st] - rank[b._st] || b._d - a._d);
+    const risks = view.filter((r) => r.risk).sort((a, b) => (a.licBad ? 0 : 1) - (b.licBad ? 0 : 1));
+    const sites = ['Pune', 'Chennai', 'Ahmedabad'];
+    return {
+      n: { over: over, exp: exp, inn: inn, svc: svc, failed: view.filter((r) => r._l === 'Fail').length,
+        rate: counted ? Math.round((exp + inn) / counted * 100) + '%' : 'n/a',
+        rateOf: (exp + inn) + ' of ' + counted },
+      isGroup: role === 'group', isSite: role === 'site', siteLabel: sel === 'all' ? 'All sites' : sel + ' plant',
+      sel: sel, siteOpts: [{ val: 'all', label: 'All sites' }].concat(sites.map((s) => ({ val: s, label: s }))),
+      onSite: onSite, q: this.state.q || '', onQ: onQ,
+      rows: rows, noRows: rows.length === 0, countLabel: rows.length + (rows.length === 1 ? ' instrument' : ' instruments'),
+      risks: risks, hasRisks: risks.length > 0, riskCount: risks.length
+    };
+  }
+}
+</script>
+</body>
+</html>

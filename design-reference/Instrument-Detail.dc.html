@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Instrument detail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#16202A;background:#F4F6F8}
+.top{background:#fff;border-bottom:1px solid #DDE2E7}
+.top-in{max-width:1280px;margin:0 auto;padding:0 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;min-height:64px}
+.brand{font:600 16px/1.2 'Space Grotesk',Inter,sans-serif;display:flex;align-items:center;gap:10px}
+.nav{display:flex;flex-wrap:wrap;gap:4px}
+.nav a{font:500 14px/1 Inter,sans-serif;color:#2B3946;text-decoration:none;padding:15px 14px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;border-bottom:3px solid transparent}
+.nav a.on{color:#0F4C75;font-weight:600;border-bottom-color:#0F5C8C}
+.who{font-size:13px;line-height:1.35;text-align:right;color:#2B3946}
+.who b{display:block;font-weight:600;color:#16202A}
+.page{max-width:1280px;margin:0 auto;padding:24px 32px 56px;display:flex;flex-direction:column;gap:24px}
+.crumb{font-size:13px;color:#556372}
+.crumb a{color:#0F4C75;text-decoration:none}
+.ph{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 24px}
+.ph h1{margin:0;font:600 30px/1.15 'Space Grotesk',Inter,sans-serif;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ph p{margin:6px 0 0;font-size:14px;color:#556372}
+.btn{display:inline-flex;align-items:center;font:600 14px/1 Inter,sans-serif;border-radius:8px;padding:0 18px;min-height:44px;background:#fff;color:#16202A;border:1px solid #8795A3;text-decoration:none}
+.btn:hover{background:#F4F6F8}
+.card{background:#fff;border:1px solid #DDE2E7;border-radius:10px;padding:20px 22px}
+.card h2{margin:0 0 4px;font:600 18px/1.2 'Space Grotesk',Inter,sans-serif}
+.card .sub{margin:0 0 14px;font-size:13px;color:#556372}
+.facts{display:grid;grid-template-columns:repeat(5,1fr);gap:16px 24px}
+.fl{font-size:12px;color:#556372}
+.fv{font:600 16px/1.3 Inter,sans-serif;margin-top:4px}
+.fs{font-size:12px;color:#556372;margin-top:2px;font-weight:400}
+.chip{display:inline-flex;align-items:center;gap:6px;font:600 12px/1 Inter,sans-serif;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.chip i{font-style:normal;font-size:9px}
+.two{display:grid;grid-template-columns:1.55fr 1fr;gap:24px;align-items:start}
+.sel-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.sel{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#556372}
+.sel span.box{font:500 14px/1 Inter,sans-serif;color:#16202A;border:1px solid #8795A3;border-radius:8px;min-height:40px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;min-width:130px;background:#fff}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:#3D4B59;margin-top:8px}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.panel{border-left:4px solid #A12A1B;background:#fff}
+.pc{display:flex;flex-direction:column;gap:12px}
+.cause{font:600 22px/1.2 'Space Grotesk',Inter,sans-serif;color:#A12A1B}
+.why{font-size:14px;line-height:1.55;color:#2B3946}
+.act{background:#F4F6F8;border-radius:8px;padding:12px 14px;font-size:14px;line-height:1.55}
+.act b{display:block;font-size:12px;color:#556372;font-weight:600;margin-bottom:2px;text-transform:none}
+.tag{font-size:12px;color:#556372}
+table.h{width:100%;border-collapse:separate;border-spacing:0}
+.h th,.h td{text-align:left;padding:11px 10px;font-size:14px;border-bottom:1px solid #E8ECF0;vertical-align:top}
+.h thead th{font:600 12px/1.3 Inter,sans-serif;color:#3D4B59;background:#F8F9FA}
+.h .n{text-align:right;font-variant-numeric:tabular-nums}
+.h thead th.n{text-align:right}
+.h tbody tr:last-child td{border-bottom:0}
+.picked td{background:#FDF3F1}
+.pgr{position:absolute;opacity:0;pointer-events:none}
+.h .p2{display:none}
+#pg2:checked ~ .h .p1{display:none}
+#pg2:checked ~ .h .p2{display:table-row-group}
+.cnt{font-size:13px;color:#556372}.cnt2{display:none}
+#pg2:checked ~ .pager .cnt1{display:none}
+#pg2:checked ~ .pager .cnt2{display:inline}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}
+.pbtns{display:flex;gap:8px}
+.pb{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;box-sizing:border-box;border:1px solid #8795A3;border-radius:8px;background:#fff;font:500 14px/1 Inter,sans-serif;cursor:pointer;color:#16202A}
+.pb:hover{background:#F4F6F8}
+#pg1:checked ~ .pager .b1,#pg2:checked ~ .pager .b2{background:#0F5C8C;border-color:#0F5C8C;color:#fff;font-weight:600}
+#pg1:focus-visible ~ .pager .b1,#pg2:focus-visible ~ .pager .b2{outline:2px solid #0F5C8C;outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sm{font-size:12px;color:#556372;margin-top:2px}
+.tl{display:flex;flex-direction:column;gap:14px;border-left:2px solid #DDE2E7;margin-left:6px;padding-left:18px}
+.ti{position:relative}
+.ti:before{content:"";position:absolute;left:-25px;top:4px;width:12px;height:12px;border-radius:50%;background:#234E86;border:2px solid #fff}
+.ti b{font-size:14px}
+.ti div{font-size:13px;color:#556372;margin-top:2px;line-height:1.45}
+.link{font:600 13px/1 Inter,sans-serif;color:#0F4C75;text-decoration:none}
+</style>
+</helmet>
+<div>
+<header class="top"><div class="top-in">
+<div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F5C8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18M12 3v18"/></svg>Fleet management for Color Instruments</div>
+<nav class="nav" aria-label="Main"><a href="Main.dc.html" class="on" aria-current="page">Fleet board</a><a href="Color-Standards.dc.html">Color standards</a><a href="Proof-Export.dc.html">Proof export</a><a href="Alerts.dc.html">Alerts</a></nav>
+<div class="who"><b>Ritu Menon</b>Group quality manager, Halden Packaging Group</div>
+</div></header>
+<main class="page">
+<div class="crumb"><a href="Main.dc.html">Fleet board</a> / Pune / VH2-398453</div>
+<div class="ph">
+<div>
+<h1>VH2-398453 <span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>In date</span><span class="chip" style="color:#A12A1B;background:#FBE9E6"><i aria-hidden="true">&#9670;</i>Latest attempt failed</span></h1>
+<p>Vireo H200 handheld &middot; Halden Pune Plant &middot; added 15 December 2025</p>
+</div>
+<a class="btn" href="#inactive">Mark inactive</a>
+</div>
+
+<section class="card">
+<div class="facts">
+<div><div class="fl">Last passing profile</div><div class="fv">28 Nov 2026</div><div class="fs">14 days ago, Vikram Shinde</div></div>
+<div><div class="fl">Profile valid until</div><div class="fv">28 Dec 2026</div><div class="fs">Expiring from 21 Dec</div></div>
+<div><div class="fl">Latest attempt</div><div class="fv" style="color:#A12A1B">Failed</div><div class="fs">Corrected delta E 1.34</div></div>
+<div><div class="fl">Current standard</div><div class="fv">C916561</div><div class="fs">Printed, 7 of 26 usages, Valid</div></div>
+<div><div class="fl">License</div><div class="fv">Not needed</div><div class="fs">Printed standard</div></div>
+</div>
+</section>
+
+<div class="two">
+<section class="card">
+<h2>Delta E trend</h2>
+<div class="sel-row" style="margin-top:12px">
+<label class="sel">Mode<span class="box">All modes (M0 to M3)</span></label>
+<label class="sel">Color<span class="box">All colors</span></label>
+<label class="sel">Period<span class="box">Last 12 months</span></label>
+</div>
+<svg viewBox="0 0 900 260" width="100%" role="img" aria-label="Average delta E per profiling attempt, unprofiled and corrected, December 2025 to December 2026. The corrected line stays under 1 except the latest attempt on 11 December." style="display:block"><line x1="44" x2="884" y1="224.0" y2="224.0" stroke="#E8ECF0" stroke-width="1" /><text x="36" y="228.0" text-anchor="end" font-size="11" fill="#556372">0</text><line x1="44" x2="884" y1="172.0" y2="172.0" stroke="#E8ECF0" stroke-width="1" /><text x="36" y="176.0" text-anchor="end" font-size="11" fill="#556372">0.5</text><line x1="44" x2="884" y1="120.0" y2="120.0" stroke="#A12A1B" stroke-width="1" stroke-dasharray="5 4"/><text x="36" y="124.0" text-anchor="end" font-size="11" fill="#556372">1</text><line x1="44" x2="884" y1="68.0" y2="68.0" stroke="#E8ECF0" stroke-width="1" /><text x="36" y="72.0" text-anchor="end" font-size="11" fill="#556372">1.5</text><line x1="44" x2="884" y1="16.0" y2="16.0" stroke="#E8ECF0" stroke-width="1" /><text x="36" y="20.0" text-anchor="end" font-size="11" fill="#556372">2</text><text x="884" y="114.0" text-anchor="end" font-size="11" fill="#A12A1B" font-weight="600">Fail above 1</text><text x="90.0" y="248" text-anchor="middle" font-size="11" fill="#556372">Jan</text><text x="161.4" y="248" text-anchor="middle" font-size="11" fill="#556372">Feb</text><text x="225.8" y="248" text-anchor="middle" font-size="11" fill="#556372">Mar</text><text x="297.2" y="248" text-anchor="middle" font-size="11" fill="#556372">Apr</text><text x="366.2" y="248" text-anchor="middle" font-size="11" fill="#556372">May</text><text x="437.5" y="248" text-anchor="middle" font-size="11" fill="#556372">Jun</text><text x="506.6" y="248" text-anchor="middle" font-size="11" fill="#556372">Jul</text><text x="577.9" y="248" text-anchor="middle" font-size="11" fill="#556372">Aug</text><text x="649.3" y="248" text-anchor="middle" font-size="11" fill="#556372">Sep</text><text x="718.3" y="248" text-anchor="middle" font-size="11" fill="#556372">Oct</text><text x="789.6" y="248" text-anchor="middle" font-size="11" fill="#556372">Nov</text><text x="858.7" y="248" text-anchor="middle" font-size="11" fill="#556372">Dec</text><polyline points="95.6,116.9 153.4,104.4 213.2,129.4 266.3,109.6 328.0,101.3 381.6,128.3 443.6,113.8 505.5,124.2 567.9,102.3 627.6,98.2 682.8,96.1 744.9,129.4 797.7,98.2 853.1,102.3 883.1,78.4" fill="none" stroke="#8795A3" stroke-width="2" stroke-dasharray="5 3"/><polyline points="95.6,150.2 153.4,181.4 213.2,178.2 266.3,195.9 328.0,194.9 381.6,195.9 443.6,188.6 505.5,183.4 567.9,158.5 627.6,185.5 682.8,160.6 744.9,186.6 797.7,157.4 853.1,151.2 883.1,84.6" fill="none" stroke="#0F5C8C" stroke-width="2" /><circle cx="95.6" cy="150.2" r="4" fill="#0F5C8C" stroke="#fff" stroke-width="1.5"/><circle cx="153.4" cy="181.4" r="4" fill="#0F5C8C" stroke="#fff" stroke-width="1.5"/><circle cx="213.2" cy="178.2" r="4" fill="#0F5C8C" stroke="#fff" stroke-width="1.5"/><circle cx="266.3" cy="195.9" r="4" fill="#0F5C8C" stroke="#fff" stroke-width="1.5"/><circle cx="328.0" cy="194.9" r="4" fill="#0F5C8C" stroke="#fff" stroke-width="1.5"/><circle cx="381.6" cy="195.9" r="4" fill="#0F5C8C" stroke="#fff" stroke-width="1.5"/><circle cx="443.6" cy="188.6" r="4" fill="#0F5C8C" stroke="#fff" stroke-width="1.5"/><circle cx="505.5" cy="183.4" r="4" fill="#0F5C8C" stroke="#fff" stroke-width="1.5"/><circle cx="567.9" cy="158.5" r="4" fill="#0F5C8C" stroke="#fff" stroke-width="1.5"/><circle cx="627.6" cy="185.5" r="4" fill="#0F5C8C" stroke="#fff" stroke-width="1.5"/><circle cx="682.8" cy="160.6" r="4" fill="#0F5C8C" stroke="#fff" stroke-width="1.5"/><circle cx="744.9" cy="186.6" r="4" fill="#0F5C8C" stroke="#fff" stroke-width="1.5"/><circle cx="797.7" cy="157.4" r="4" fill="#0F5C8C" stroke="#fff" stroke-width="1.5"/><circle cx="853.1" cy="151.2" r="4" fill="#0F5C8C" stroke="#fff" stroke-width="1.5"/><path d="M883.1 78.6 l6 6 l-6 6 l-6 -6z" fill="#A12A1B" stroke="#fff" stroke-width="1.5"/></svg>
+<div class="leg">
+<span><svg width="26" height="8" aria-hidden="true"><line x1="0" x2="26" y1="4" y2="4" stroke="#8795A3" stroke-width="2" stroke-dasharray="5 3"/></svg>Unprofiled</span>
+<span><svg width="26" height="8" aria-hidden="true"><line x1="0" x2="26" y1="4" y2="4" stroke="#0F5C8C" stroke-width="2"/></svg>Corrected (profiled)</span>
+<span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="#0F5C8C"/></svg>Passed</span>
+<span><svg width="12" height="12" aria-hidden="true"><path d="M6 0 l6 6 l-6 6 l-6 -6z" fill="#A12A1B"/></svg>Failed</span>
+</div>
+</section>
+
+<section class="card panel">
+<div class="pc">
+<h2 style="margin:0">Why did the latest profile fail?</h2>
+<div class="tag">11 Dec 2026, 14:20 &middot; Sneha Joshi &middot; Corrected delta E 1.34</div>
+<div class="cause">Likely cause: Environment</div>
+<div class="why">Temperature 34.0 &deg;C, within 2 &deg;C of the 35 &deg;C limit</div>
+<div class="act"><b>Suggested action</b>Keep the standard and device in a stable environment for one hour, then re-run the test.</div>
+</div>
+</section>
+</div>
+
+<div class="two">
+<section class="card" style="position:relative">
+<h2 style="margin-bottom:12px">Profile history</h2>
+<input type="radio" name="pg" id="pg1" class="pgr" checked>
+<input type="radio" name="pg" id="pg2" class="pgr">
+<table class="h">
+<thead><tr><th scope="col">Date</th><th scope="col">Operator</th><th scope="col">Standard</th><th scope="col" class="n">Temp</th><th scope="col" class="n">Delta E unprofiled</th><th scope="col" class="n">Delta E corrected</th><th scope="col">Result</th></tr></thead>
+<tbody class="p1">
+<tr class="picked"><td>11 Dec 2026<div class="sm">14:20</div></td><td>Sneha Joshi</td><td>C916561</td><td class="n">34.0 &deg;C</td><td class="n">1.40</td><td class="n">1.34</td><td><span class="chip" style="color:#A12A1B;background:#FBE9E6"><i aria-hidden="true">&#9670;</i>Failed</span></td></tr>
+<tr class=""><td>28 Nov 2026<div class="sm">13:37</div></td><td>Vikram Shinde</td><td>C916561</td><td class="n">26.2 &deg;C</td><td class="n">1.17</td><td class="n">0.70</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>Passed</span></td></tr>
+<tr class=""><td>4 Nov 2026<div class="sm">12:17</div></td><td>Rohan Kulkarni</td><td>C916561</td><td class="n">22.9 &deg;C</td><td class="n">1.21</td><td class="n">0.64</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>Passed</span></td></tr>
+<tr class=""><td>12 Oct 2026<div class="sm">13:46</div></td><td>Neha Gaikwad</td><td>C916561</td><td class="n">24.8 &deg;C</td><td class="n">0.91</td><td class="n">0.36</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>Passed</span></td></tr>
+<tr class=""><td>15 Sep 2026<div class="sm">14:01</div></td><td>Neha Gaikwad</td><td>C446833</td><td class="n">24.6 &deg;C</td><td class="n">1.23</td><td class="n">0.61</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>Passed</span></td></tr>
+<tr class=""><td>22 Aug 2026<div class="sm">13:46</div></td><td>Vikram Shinde</td><td>C446833</td><td class="n">23.8 &deg;C</td><td class="n">1.21</td><td class="n">0.37</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>Passed</span></td></tr>
+<tr class=""><td>27 Jul 2026<div class="sm">15:22</div></td><td>Anita Pawar</td><td>C446833</td><td class="n">25.4 &deg;C</td><td class="n">1.17</td><td class="n">0.63</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>Passed</span></td></tr>
+<tr class=""><td>30 Jun 2026<div class="sm">12:42</div></td><td>Rohan Kulkarni</td><td>C446833</td><td class="n">28.6 &deg;C</td><td class="n">0.96</td><td class="n">0.39</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>Passed</span></td></tr>
+<tr class=""><td>3 Jun 2026<div class="sm">14:51</div></td><td>Anita Pawar</td><td>C446833</td><td class="n">19.0 &deg;C</td><td class="n">1.06</td><td class="n">0.34</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>Passed</span></td></tr>
+<tr class=""><td>7 May 2026<div class="sm">16:16</div></td><td>Anita Pawar</td><td>C446833</td><td class="n">24.1 &deg;C</td><td class="n">0.92</td><td class="n">0.27</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>Passed</span></td></tr>
+</tbody>
+<tbody class="p2">
+<tr class=""><td>14 Apr 2026<div class="sm">09:59</div></td><td>Sneha Joshi</td><td>C446833</td><td class="n">26.2 &deg;C</td><td class="n">1.18</td><td class="n">0.28</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>Passed</span></td></tr>
+<tr class=""><td>18 Mar 2026<div class="sm">13:52</div></td><td>Rohan Kulkarni</td><td>C446833</td><td class="n">22.7 &deg;C</td><td class="n">1.10</td><td class="n">0.27</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>Passed</span></td></tr>
+<tr class=""><td>23 Feb 2026<div class="sm">12:37</div></td><td>Rohan Kulkarni</td><td>C446833</td><td class="n">24.8 &deg;C</td><td class="n">0.91</td><td class="n">0.44</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>Passed</span></td></tr>
+<tr class=""><td>28 Jan 2026<div class="sm">12:38</div></td><td>Vikram Shinde</td><td>C446833</td><td class="n">26.1 &deg;C</td><td class="n">1.15</td><td class="n">0.41</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>Passed</span></td></tr>
+<tr class=""><td>3 Jan 2026<div class="sm">09:59</div></td><td>Sneha Joshi</td><td>C446833</td><td class="n">28.0 &deg;C</td><td class="n">1.03</td><td class="n">0.71</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>Passed</span></td></tr>
+</tbody>
+</table>
+<div class="pager">
+<span class="cnt cnt1">Showing 1 to 10 of 15</span><span class="cnt cnt2">Showing 11 to 15 of 15</span>
+<span class="pbtns"><label for="pg1" class="pb b1">Page 1<span class="vh"> (latest 10)</span></label><label for="pg2" class="pb b2">Page 2</label></span>
+</div>
+</section>
+
+<section class="card">
+<h2 style="margin-bottom:12px">Service records</h2>
+<div class="fs" style="font-size:14px;color:#556372">None</div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1750}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

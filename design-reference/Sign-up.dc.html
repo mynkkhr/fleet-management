@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign up</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#16202A;background:#F4F6F8}
+.wrap{min-height:900px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:48px 24px;box-sizing:border-box}
+.brand{font:600 18px/1.2 'Space Grotesk',Inter,sans-serif;display:flex;align-items:center;gap:10px}
+.card{width:100%;max-width:480px;background:#fff;border:1px solid #DDE2E7;border-radius:14px;padding:32px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px;box-shadow:0 8px 28px rgba(22,32,42,.1)}
+.card h1{margin:0;font:600 26px/1.2 'Space Grotesk',Inter,sans-serif}
+.sub{margin:6px 0 0;font-size:14px;color:#556372;line-height:1.5}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label{font:600 14px/1.3 Inter,sans-serif}
+.f input,.f select{font:400 15px/1.3 Inter,sans-serif;color:#16202A;background:#fff;border:1px solid #8795A3;border-radius:8px;padding:0 12px;min-height:44px;box-sizing:border-box;width:100%}
+.f input:focus-visible,.f select:focus-visible{outline:2px solid #0F5C8C;outline-offset:1px;border-color:#0F5C8C}
+.help{font-size:13px;color:#556372;line-height:1.5}
+.role{background:#F4F6F8;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.55;color:#2B3946}
+.role b{color:#16202A}
+.btn{display:flex;align-items:center;justify-content:center;font:600 15px/1 Inter,sans-serif;border-radius:8px;min-height:48px;background:#0F5C8C;color:#fff;border:0;text-decoration:none;cursor:pointer}
+.btn:hover{background:#0B4A72}
+.alt{font-size:14px;color:#3D4B59;text-align:center}
+.alt a{color:#0F4C75;font-weight:600;text-decoration:none}
+</style>
+</helmet>
+<div class="wrap">
+<div class="brand"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F5C8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18M12 3v18"/></svg>Fleet management for Color Instruments</div>
+<form class="card" aria-labelledby="t">
+<div><h1 id="t">Create your account</h1><p class="sub">Track the profiling status of your color instruments and standards.</p></div>
+<div class="f"><label for="n">Full name</label><input id="n" type="text" placeholder="e.g. Arjun Deshmukh" autocomplete="name"></div>
+<div class="f"><label for="e">Work email</label><input id="e" type="email" placeholder="name@company.com" autocomplete="email"></div>
+<div class="f"><label for="p">Password</label><input id="p" type="password" autocomplete="new-password"><span class="help">At least 8 characters.</span></div>
+<div class="f"><label for="o">Organisation</label>
+<select id="o"><option>Halden Packaging Group</option></select></div>
+<div class="f"><label for="s">Your site</label>
+<select id="s"><option>Choose your site</option><option>Pune</option><option>Chennai</option><option>Ahmedabad</option></select>
+<span class="help">You will see the instruments and standards of this site.</span></div>
+<div class="role"><b>Your role: site quality manager.</b> Everyone who signs up starts here. To see several sites, ask your organisation's admin or the application support team.</div>
+<a class="btn" href="Main.dc.html">Create account</a>
+<p class="alt">Already have an account? <a href="Main.dc.html">Sign in</a></p>
+</form>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1000,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

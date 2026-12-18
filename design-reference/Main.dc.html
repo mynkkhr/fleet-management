@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fleet board, site quality manager</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#16202A;background:#F4F6F8}
+.top{background:#fff;border-bottom:1px solid #DDE2E7}
+.top-in{max-width:1280px;margin:0 auto;padding:0 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;min-height:64px}
+.brand{font:600 16px/1.2 'Space Grotesk',Inter,sans-serif;color:#16202A;display:flex;align-items:center;gap:10px}
+.nav{display:flex;flex-wrap:wrap;gap:4px}
+.nav a{font:500 14px/1 Inter,sans-serif;color:#2B3946;text-decoration:none;padding:15px 14px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;border-bottom:3px solid transparent}
+.nav a:hover{color:#0F4C75}
+.nav a.on{color:#0F4C75;font-weight:600;border-bottom-color:#0F5C8C}
+.who{font-size:13px;line-height:1.35;text-align:right;color:#2B3946}
+.who b{display:block;font-weight:600;color:#16202A}
+.page{max-width:1280px;margin:0 auto;padding:32px 32px 56px;display:flex;flex-direction:column;gap:24px}
+.ph{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+.ph h1{margin:0;font:600 30px/1.15 'Space Grotesk',Inter,sans-serif}
+.ph p{margin:6px 0 0;font-size:14px;color:#556372}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 Inter,sans-serif;color:#fff;background:#0F5C8C;border:0;border-radius:8px;padding:0 18px;min-height:44px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#0B4A72}
+.btn:focus-visible{outline:2px solid #0F5C8C;outline-offset:2px}
+.note{font-size:12px;color:#556372;line-height:1.5;margin:0}
+</style>
+</helmet>
+<div>
+<header class="top">
+<div class="top-in">
+<div class="brand">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F5C8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18M12 3v18"/></svg>
+Fleet management for Color Instruments
+</div>
+<nav class="nav" aria-label="Main">
+<a href="Main.dc.html" class="on" aria-current="page">Fleet board</a>
+<a href="Color-Standards.dc.html">Color standards</a>
+<a href="Proof-Export.dc.html">Proof export</a>
+<a href="Alerts.dc.html">Alerts</a>
+</nav>
+<div class="who"><b>Arjun Deshmukh</b>Site quality manager, Halden Pune Plant</div>
+</div>
+</header>
+<main class="page">
+<div class="ph">
+<div>
+<h1>Fleet board</h1>
+<p>Halden Pune Plant. Data as of 12 December 2026.</p>
+</div>
+<a class="btn" href="Add-device.dc.html">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+Add device
+</a>
+</div>
+<dc-import name="BoardTable" site="Pune" role="site" hint-size="100%,1100px"></dc-import>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

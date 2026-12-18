@@ -1,0 +1,4 @@
+site_id,organisation_id,site_name,city,country
+SITE-01,ORG-01,Halden Pune Plant,Pune,India
+SITE-02,ORG-01,Halden Chennai Plant,Chennai,India
+SITE-03,ORG-01,Halden Ahmedabad Plant,Ahmedabad,India

@@ -1,0 +1,6 @@
+user_id,user_name,email,role,organisation_id
+U001,Ritu Menon,ritu.menon@haldenpack.example,group_quality_manager,ORG-01
+U002,Arjun Deshmukh,arjun.deshmukh@haldenpack.example,site_quality_manager,ORG-01
+U003,Kavya Raman,kavya.raman@haldenpack.example,site_quality_manager,ORG-01
+U004,Imran Patel,imran.patel@haldenpack.example,site_quality_manager,ORG-01
+U005,Dev Sandhu,dev.sandhu@chromalink.example,super_admin,

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Color standards</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#16202A;background:#F4F6F8}
+.top{background:#fff;border-bottom:1px solid #DDE2E7}
+.top-in{max-width:1280px;margin:0 auto;padding:0 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;min-height:64px}
+.brand{font:600 16px/1.2 'Space Grotesk',Inter,sans-serif;display:flex;align-items:center;gap:10px}
+.nav{display:flex;flex-wrap:wrap;gap:4px}
+.nav a{font:500 14px/1 Inter,sans-serif;color:#2B3946;text-decoration:none;padding:15px 14px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;border-bottom:3px solid transparent}
+.nav a:hover{color:#0F4C75}
+.nav a.on{color:#0F4C75;font-weight:600;border-bottom-color:#0F5C8C}
+.who{font-size:13px;line-height:1.35;text-align:right;color:#2B3946}
+.who b{display:block;font-weight:600;color:#16202A}
+.page{max-width:1280px;margin:0 auto;padding:32px 32px 56px;display:flex;flex-direction:column;gap:24px}
+.ph h1{margin:0;font:600 30px/1.15 'Space Grotesk',Inter,sans-serif}
+.ph p{margin:6px 0 0;font-size:14px;color:#556372}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tile{background:#fff;border:1px solid #DDE2E7;border-radius:10px;padding:16px 18px}
+.tn{font:600 32px/1 'Space Grotesk',Inter,sans-serif}
+.tl{font-size:13px;color:#3D4B59;margin-top:6px}
+.rules{background:#fff;border:1px solid #DDE2E7;border-radius:10px;padding:14px 18px;font-size:13px;line-height:1.6;color:#3D4B59;display:flex;flex-wrap:wrap;gap:6px 28px}
+.rules b{color:#16202A}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;box-sizing:border-box;font:500 14px/1 Inter,sans-serif;border:1px solid #8795A3;background:#fff;color:#16202A;border-radius:8px}
+.seg.on{background:#0F5C8C;border-color:#0F5C8C;color:#fff;font-weight:600}
+.lbl{font-size:13px;color:#556372;margin-right:4px}
+table.st{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid #DDE2E7;border-radius:10px;overflow:clip}
+.st th,.st td{text-align:left;padding:12px;font-size:14px;border-bottom:1px solid #E8ECF0;vertical-align:top}
+.st thead th{font:600 12px/1.3 Inter,sans-serif;color:#3D4B59;background:#F8F9FA;vertical-align:bottom}
+.st tbody tr:last-child th,.st tbody tr:last-child td{border-bottom:0}
+.st .ser{font-weight:600;color:#0F4C75;font-variant-numeric:tabular-nums;background:#fff}
+.st .n{text-align:right;font-variant-numeric:tabular-nums}
+.st thead th.n{text-align:right}
+.chip{display:inline-flex;align-items:center;gap:6px;font:600 12px/1 Inter,sans-serif;padding:6px 10px;border-radius:999px}
+.chip i{font-style:normal;font-size:9px}
+.why{font-size:12px;color:#556372;margin-top:4px}
+.u{display:flex;align-items:center;gap:10px;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ub{width:90px;height:8px;background:#E8ECF0;border-radius:4px;overflow:hidden;flex:none}
+.ub div{height:8px}
+.note{font-size:12px;color:#556372;line-height:1.5;margin:0}
+</style>
+</helmet>
+<div>
+<header class="top"><div class="top-in">
+<div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F5C8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18M12 3v18"/></svg>Fleet management for Color Instruments</div>
+<nav class="nav" aria-label="Main"><a href="Board-Group.dc.html">Fleet board</a><a href="Color-Standards.dc.html" class="on" aria-current="page">Color standards</a><a href="Proof-Export.dc.html">Proof export</a><a href="Alerts.dc.html">Alerts</a></nav>
+<div class="who"><b>Ritu Menon</b>Group quality manager, Halden Packaging Group</div>
+</div></header>
+<main class="page">
+<div class="ph"><h1>Color standards</h1><p>Data as of 12 December 2026</p></div>
+<div class="tiles">
+<div class="tile" style="border-top:4px solid #A12A1B"><div class="tn" style="color:#A12A1B">5</div><div class="tl">Expired</div></div>
+<div class="tile" style="border-top:4px solid #7A4B00"><div class="tn" style="color:#7A4B00">4</div><div class="tl">Expiring (30 days or 4 usages left)</div></div>
+<div class="tile" style="border-top:4px solid #0E5C45"><div class="tn" style="color:#0E5C45">10</div><div class="tl">Valid</div></div>
+<div class="tile" style="border-top:4px solid #0F5C8C"><div class="tn" style="color:#0F5C8C">19</div><div class="tl">Standards in use</div></div>
+</div>
+<div class="rules"><span><b>Printed (C):</b> 1 year or 26 usages</span><span><b>Tiles (T):</b> 2 years, license needed</span></div>
+<div class="bar"><span class="lbl">Site</span><span class="seg on">All sites</span><span class="seg">Pune</span><span class="seg">Chennai</span><span class="seg">Ahmedabad</span><span class="lbl" style="margin-left:16px">Type</span><span class="seg on">All</span><span class="seg">Printed</span><span class="seg">Tiles</span></div>
+<table class="st">
+<thead><tr><th scope="col">Serial</th><th scope="col">Type</th><th scope="col">Status</th><th scope="col">Usages</th><th scope="col">Expiry date</th><th scope="col">Last used</th><th scope="col">Site</th><th scope="col" class="n">Devices</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="ser">C446833</th><td>Printed</td><td><span class="chip" style="color:#A12A1B;background:#FBE9E6"><i aria-hidden="true">&#9632;</i>Expired</span><div class="why">Used up (26 of 26)</div></td><td><div class="u"><div class="ub"><div style="width:100%;background:#A12A1B"></div></div><span>26 of 26</span></div></td><td>13 Dec 2026</td><td>15 Sep 2026</td><td>Pune</td><td class="n">2</td></tr>
+<tr><th scope="row" class="ser">C232679</th><td>Printed</td><td><span class="chip" style="color:#A12A1B;background:#FBE9E6"><i aria-hidden="true">&#9632;</i>Expired</span><div class="why">Used up (26 of 26)</div></td><td><div class="u"><div class="ub"><div style="width:100%;background:#A12A1B"></div></div><span>26 of 26</span></div></td><td>15 Dec 2026</td><td>9 Aug 2026</td><td>Ahmedabad</td><td class="n">2</td></tr>
+<tr><th scope="row" class="ser">C273489</th><td>Printed</td><td><span class="chip" style="color:#A12A1B;background:#FBE9E6"><i aria-hidden="true">&#9632;</i>Expired</span><div class="why">Used up (26 of 26)</div></td><td><div class="u"><div class="ub"><div style="width:100%;background:#A12A1B"></div></div><span>26 of 26</span></div></td><td>16 Dec 2026</td><td>27 Oct 2026</td><td>Chennai</td><td class="n">2</td></tr>
+<tr><th scope="row" class="ser">C957953</th><td>Printed</td><td><span class="chip" style="color:#A12A1B;background:#FBE9E6"><i aria-hidden="true">&#9632;</i>Expired</span><div class="why">Used up (26 of 26)</div></td><td><div class="u"><div class="ub"><div style="width:100%;background:#A12A1B"></div></div><span>26 of 26</span></div></td><td>20 Dec 2026</td><td>6 Nov 2026</td><td>Pune</td><td class="n">2</td></tr>
+<tr><th scope="row" class="ser">C982817</th><td>Printed</td><td><span class="chip" style="color:#A12A1B;background:#FBE9E6"><i aria-hidden="true">&#9632;</i>Expired</span><div class="why">Used up (26 of 26)</div></td><td><div class="u"><div class="ub"><div style="width:100%;background:#A12A1B"></div></div><span>26 of 26</span></div></td><td>27 Dec 2026</td><td>17 Oct 2026</td><td>Ahmedabad</td><td class="n">2</td></tr>
+<tr><th scope="row" class="ser">C392432</th><td>Printed</td><td><span class="chip" style="color:#7A4B00;background:#FDF0D2"><i aria-hidden="true">&#9650;</i>Expiring</span><div class="why">Ends in 1 day, 3 usages left</div></td><td><div class="u"><div class="ub"><div style="width:88%;background:#B7791F"></div></div><span>23 of 26</span></div></td><td>13 Dec 2026</td><td>9 Aug 2026</td><td>Pune</td><td class="n">2</td></tr>
+<tr><th scope="row" class="ser">C236310</th><td>Printed</td><td><span class="chip" style="color:#7A4B00;background:#FDF0D2"><i aria-hidden="true">&#9650;</i>Expiring</span><div class="why">Ends in 1 day, 2 usages left</div></td><td><div class="u"><div class="ub"><div style="width:92%;background:#B7791F"></div></div><span>24 of 26</span></div></td><td>13 Dec 2026</td><td>18 Nov 2026</td><td>Chennai</td><td class="n">2</td></tr>
+<tr><th scope="row" class="ser">C669468</th><td>Printed</td><td><span class="chip" style="color:#7A4B00;background:#FDF0D2"><i aria-hidden="true">&#9650;</i>Expiring</span><div class="why">Ends in 1 day, 3 usages left</div></td><td><div class="u"><div class="ub"><div style="width:88%;background:#B7791F"></div></div><span>23 of 26</span></div></td><td>13 Dec 2026</td><td>25 Aug 2026</td><td>Chennai</td><td class="n">2</td></tr>
+<tr><th scope="row" class="ser">C433146</th><td>Printed</td><td><span class="chip" style="color:#7A4B00;background:#FDF0D2"><i aria-hidden="true">&#9650;</i>Expiring</span><div class="why">Ends in 5 days, 1 usage left</div></td><td><div class="u"><div class="ub"><div style="width:96%;background:#B7791F"></div></div><span>25 of 26</span></div></td><td>17 Dec 2026</td><td>5 Dec 2026</td><td>Pune</td><td class="n">2</td></tr>
+<tr><th scope="row" class="ser">C119055</th><td>Printed</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>Valid</span><div class="why"></div></td><td><div class="u"><div class="ub"><div style="width:38%;background:#0F5C8C"></div></div><span>10 of 26</span></div></td><td>23 Aug 2027</td><td>9 Dec 2026</td><td>Pune</td><td class="n">2</td></tr>
+<tr><th scope="row" class="ser">C979326</th><td>Printed</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>Valid</span><div class="why"></div></td><td><div class="u"><div class="ub"><div style="width:35%;background:#0F5C8C"></div></div><span>9 of 26</span></div></td><td>23 Aug 2027</td><td>10 Dec 2026</td><td>Ahmedabad</td><td class="n">2</td></tr>
+<tr><th scope="row" class="ser">C199337</th><td>Printed</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>Valid</span><div class="why"></div></td><td><div class="u"><div class="ub"><div style="width:46%;background:#0F5C8C"></div></div><span>12 of 26</span></div></td><td>6 Sep 2027</td><td>11 Dec 2026</td><td>Chennai</td><td class="n">2</td></tr>
+<tr><th scope="row" class="ser">C916561</th><td>Printed</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>Valid</span><div class="why"></div></td><td><div class="u"><div class="ub"><div style="width:27%;background:#0F5C8C"></div></div><span>7 of 26</span></div></td><td>2 Oct 2027</td><td>11 Dec 2026</td><td>Pune</td><td class="n">2</td></tr>
+<tr><th scope="row" class="ser">C693931</th><td>Printed</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>Valid</span><div class="why"></div></td><td><div class="u"><div class="ub"><div style="width:15%;background:#0F5C8C"></div></div><span>4 of 26</span></div></td><td>28 Oct 2027</td><td>31 Oct 2026</td><td>Chennai</td><td class="n">2</td></tr>
+<tr><th scope="row" class="ser">C116660</th><td>Printed</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>Valid</span><div class="why"></div></td><td><div class="u"><div class="ub"><div style="width:4%;background:#0F5C8C"></div></div><span>1 of 26</span></div></td><td>13 Nov 2027</td><td>13 Nov 2026</td><td>Ahmedabad</td><td class="n">1</td></tr>
+<tr><th scope="row" class="ser">C147815</th><td>Printed</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>Valid</span><div class="why"></div></td><td><div class="u"><div class="ub"><div style="width:4%;background:#0F5C8C"></div></div><span>1 of 26</span></div></td><td>17 Nov 2027</td><td>17 Nov 2026</td><td>Pune</td><td class="n">1</td></tr>
+<tr><th scope="row" class="ser">T868494</th><td>Tiles</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>Valid</span><div class="why"></div></td><td><div class="u"><span>29 used, no limit</span></div></td><td>16 Dec 2027</td><td>1 Dec 2026</td><td>Pune</td><td class="n">2</td></tr>
+<tr><th scope="row" class="ser">T477431</th><td>Tiles</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>Valid</span><div class="why"></div></td><td><div class="u"><span>27 used, no limit</span></div></td><td>6 Jan 2028</td><td>4 Dec 2026</td><td>Chennai</td><td class="n">2</td></tr>
+<tr><th scope="row" class="ser">T247686</th><td>Tiles</td><td><span class="chip" style="color:#0E5C45;background:#E1F3EA"><i aria-hidden="true">&#9679;</i>Valid</span><div class="why"></div></td><td><div class="u"><span>28 used, no limit</span></div></td><td>19 Jan 2028</td><td>5 Dec 2026</td><td>Ahmedabad</td><td class="n">2</td></tr>
+</tbody>
+</table>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
